@@ -27,7 +27,7 @@ DATOS = {
     "ga4_id": "G-DR2GCEQM6F",             # Google Analytics 4 (vacío = sin medición)
     # URL de la implementación "Público" del Apps Script de presupuestos (termina en /exec).
     # Vacío = la agenda funciona como antes (solo WhatsApp), sin presupuesto automático.
-    "presupuestos_url": "",
+    "presupuestos_url": "https://script.google.com/macros/s/AKfycbzokbsJ1FeCi29-TBEqMwgjB2ceSD3TSed_mbW0Os7fAzOMWP4nDM3nTDEwLpOf9tQy/exec",
 }
 # =====================================================
 
