@@ -186,5 +186,16 @@
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
   });
 
+  /* ---------- presupuesto automático ----------
+     Expone las elecciones para assets/presupuesto-consultorios.js, que registra la solicitud
+     en la planilla de KAIROS (presupuesto "Pendiente de aprobación"). */
+  window.KAIROS_AGENDA_ESTADO = () => {
+    let items = [];
+    if (S.mode === 'hora') items = S.dates.slice().sort().map(k => ({ fecha: k, horas: (S.hours[k] || []).slice().sort() }));
+    if (S.mode === 'semanal') items = SEMANA.filter(d => S.weekdays.includes(d)).map(d => ({ dia: d, horas: (S.hours[d] || []).slice().sort() }));
+    if (S.mode === 'mes') items = SEMANA.filter(d => A.horario[d]).map(d => ({ dia: d, horas: (S.hours.mes || []).filter(h => horas(A.horario[d]).includes(h)).sort() }));
+    return { listo: completo(), consultorio: S.room, modalidad: S.mode, items, desde: S.start, mes: S.month };
+  };
+
   renderAll();
 })();

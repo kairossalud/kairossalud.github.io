@@ -24,7 +24,10 @@ DATOS = {
     "zonas": ["Hudson", "Berazategui", "Plátanos", "Ranelagh", "Gutiérrez", "El Pato",
               "Villa España", "Ezpeleta", "Quilmes", "Florencio Varela", "Avellaneda"],
     "habilitacion_aprobada": False,
-    "ga4_id": "G-DR2GCEQM6F",             # Google Analytics 4 (vacío = sin medición)       # pasar a True cuando el Ministerio la apruebe
+    "ga4_id": "G-DR2GCEQM6F",             # Google Analytics 4 (vacío = sin medición)
+    # URL de la implementación "Público" del Apps Script de presupuestos (termina en /exec).
+    # Vacío = la agenda funciona como antes (solo WhatsApp), sin presupuesto automático.
+    "presupuestos_url": "",
 }
 # =====================================================
 
@@ -182,6 +185,9 @@ def build_profesionales():
     rooms = json.loads(agenda)["consultorios"]
     room_btns = "".join(f'<button type="button" class="ag-room" data-room="{r}" aria-pressed="false">{r}</button>' for r in rooms)
     room_btns += '<button type="button" class="ag-room" data-room="Cualquier consultorio" aria-pressed="false">Cualquiera disponible</button>'
+    aviso_form = ("La solicitud no reserva automáticamente. Con tus datos preparamos un presupuesto personalizado que revisamos y te enviamos por WhatsApp. No incluyas información de pacientes."
+                  if DATOS["presupuestos_url"] else
+                  "La solicitud no reserva automáticamente: te confirmamos disponibilidad y valores por WhatsApp. No incluyas información de pacientes.")
     section = f'''<section id="disponibilidad"><div class="wrap"><div class="section-title"><span class="eyebrow">Agenda de consultorios</span><h2>Elegí consultorio, modalidad y horarios.</h2><p>Armá tu solicitud en pocos pasos y enviánosla por WhatsApp. Te confirmamos disponibilidad y valores de forma personalizada.</p></div>
 <div class="ag-layout"><div class="ag-panel">
 <div class="ag-step"><span>1</span><div style="min-width:0"><h3>Consultorio</h3><div class="ag-rooms">{room_btns}</div></div></div>
@@ -197,7 +203,7 @@ def build_profesionales():
 </div></div>
 </div><div class="ag-panel ag-detail"><div class="ag-head"><span class="eyebrow" style="margin:0">Tu solicitud</span><p class="ag-sum-head" id="agSummaryHead"></p><p class="ag-sum-body" id="agSummaryBody"></p></div>
 <h3 class="ag-h4">4 · Horarios</h3><button type="button" class="ag-copy" id="agCopy" hidden>Usar el horario del primer día en todos</button><div id="agRows" aria-live="polite"></div><p class="notice" id="agMissing"></p>
-<form id="rentForm" class="ag-form" hidden><h3>5 · Tus datos</h3><div class="fields"><label class="field full">Nombre y apellido<input autocomplete="name" id="rentName" placeholder="Tu nombre completo" required=""/></label><label class="field">Especialidad<input id="rentSpec" placeholder="Ej. Psicología" required=""/></label><label class="field">WhatsApp<input autocomplete="tel" id="rentPhone" inputmode="tel" placeholder="Código de área + número" required="" type="tel"/></label></div><button class="btn" type="submit">Enviar solicitud por WhatsApp ↗</button><p class="notice">La solicitud no reserva automáticamente: te confirmamos disponibilidad y valores por WhatsApp. No incluyas información de pacientes.</p><p class="status hidden" id="rentStatus" role="status"></p></form>
+<form id="rentForm" class="ag-form" hidden><h3>5 · Tus datos</h3><div class="fields"><label class="field full">Nombre y apellido<input autocomplete="name" id="rentName" placeholder="Tu nombre completo" required=""/></label><label class="field">Especialidad<input id="rentSpec" placeholder="Ej. Psicología" required=""/></label><label class="field">WhatsApp<input autocomplete="tel" id="rentPhone" inputmode="tel" placeholder="Código de área + número" required="" type="tel"/></label></div><button class="btn" type="submit">Enviar solicitud por WhatsApp ↗</button><p class="notice">{aviso_form}</p><p class="status hidden" id="rentStatus" role="status"></p></form>
 </div></div></div></section>'''
     t, n = _re.subn(r'<section id="disponibilidad">.*?</section>', lambda m: section, t, count=1, flags=_re.S)
     assert n == 1
@@ -206,7 +212,9 @@ def build_profesionales():
     assert "rentRoom" not in t
     css = open(f"{SRC}/agenda-consultorios.css", encoding="utf-8").read()
     t = must_replace(t, "</style></head>", css + "</style></head>")
-    t = must_replace(t, "</body></html>", f'<script>window.KAIROS_AGENDA={json.dumps(json.loads(agenda), ensure_ascii=False)};window.KAIROS_WA="{WA}";</script><script src="assets/agenda-consultorios.js" defer></script></body></html>')
+    t = must_replace(t, "</body></html>", f'<script>window.KAIROS_AGENDA={json.dumps(json.loads(agenda), ensure_ascii=False)};window.KAIROS_WA="{WA}";</script><script src="assets/agenda-consultorios.js" defer></script>'
+                     + (f'<script>window.KAIROS_PRESUPUESTOS_URL={json.dumps(DATOS["presupuestos_url"])};</script><script src="assets/presupuesto-consultorios.js" defer></script>' if DATOS["presupuestos_url"] else "")
+                     + '</body></html>')
     t = must_replace(t, '<p><strong>KAIROS Salud</strong> · Hudson, Berazategui<br/><small>Consultorios y cuidados a domicilio</small></p>',
                      f'<p><strong>KAIROS Salud</strong> · {DIR_COMPLETA}<br/><small>WhatsApp {DATOS["whatsapp_visible"]} · <a href="privacidad/">Privacidad</a></small></p>')
     return t
@@ -346,10 +354,18 @@ def build_domicilio():
         [("Inicio", ""), ("A domicilio", "domicilio/"), ("Acompañamiento terapéutico", "domicilio/acompanamiento-terapeutico/")], faq, "Acompañamiento terapéutico")
 
     # Privacidad
+    texto_formularios = ("Los formularios de consulta arman un mensaje que vos revisás y enviás desde tu WhatsApp. "
+                         "La solicitud de alquiler de consultorios, además, se registra en una planilla privada de KAIROS (Google) "
+                         "con tu nombre, especialidad, WhatsApp y los horarios elegidos, para preparar tu presupuesto. "
+                         "Solo acceden las administradoras de KAIROS. "
+                         "La agenda de turnos de la web está en fase de prueba y guarda la información solo en tu navegador."
+                         if DATOS["presupuestos_url"] else
+                         "Los formularios no envían datos a un servidor: arman un mensaje que vos revisás y enviás desde tu WhatsApp. "
+                         "La agenda de turnos de la web está en fase de prueba y guarda la información solo en tu navegador.")
     body = f'''<section class="section"><div class="wrap" style="max-width:820px"><div class="svc-card">
 <h2>Qué datos usamos</h2><p>Cuando nos escribís por WhatsApp o completás un formulario, usamos tu nombre, número de contacto, localidad y el servicio consultado únicamente para responderte y coordinar la atención.</p>
 <h2 style="margin-top:28px">Qué no pedimos por la web</h2><p>No pedimos ni guardamos diagnósticos, estudios ni historia clínica a través de este sitio. Esa información se trata luego, de forma reservada, con el equipo que te atienda.</p>
-<h2 style="margin-top:28px">Formularios de la web</h2><p>Los formularios no envían datos a un servidor: arman un mensaje que vos revisás y enviás desde tu WhatsApp. La agenda de turnos de la web está en fase de prueba y guarda la información solo en tu navegador.</p>
+<h2 style="margin-top:28px">Formularios de la web</h2><p>{texto_formularios}</p>
 <h2 style="margin-top:28px">Estadísticas de visitas</h2><p>Usamos Google Analytics para saber cuántas personas visitan la web y qué secciones usan. No enviamos a Google nombres, teléfonos ni información de salud: solo datos agregados de navegación, como la página visitada o el tipo de dispositivo.</p>
 <h2 style="margin-top:28px">Tus derechos</h2><p>Podés pedir acceso, rectificación o supresión de tus datos escribiéndonos por WhatsApp, conforme a la Ley 25.326 de Protección de Datos Personales.</p>
 <p class="smallnote" style="margin-top:22px">Responsable: KAIROS Salud · {DIR_COMPLETA}. Última actualización: {HOY}.</p></div></div></section>'''

@@ -9,6 +9,11 @@
 - Cuando el dominio esté conectado: en `.github/workflows/deploy.yml` cambiar `python3 build.py` por `python3 build.py --produccion`.
 - Cuando se apruebe la habilitación: en `build.py` poner `habilitacion_aprobada: True`.
 
+## Presupuesto automático de consultorios
+- `assets/presupuesto-consultorios.js` registra cada solicitud de la agenda en la planilla privada de KAIROS (Google Apps Script). Ahí se calcula el presupuesto, que queda "Pendiente de aprobación" hasta que una administradora lo apruebe y lo envíe por WhatsApp.
+- Para activarlo: en `build.py`, completar `"presupuestos_url"` con la URL de la implementación "Público" del Apps Script (termina en `/exec`). Vacío = la agenda funciona solo con WhatsApp, como antes.
+- El código del Apps Script y del panel interno NO va en este repositorio.
+
 ## Qué NO va en este repositorio
 - `portal-turnos.html` (portal interno). Va en un repositorio privado aparte.
 - Datos de pacientes, contraseñas o tokens.
