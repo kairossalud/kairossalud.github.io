@@ -27,6 +27,8 @@ DATOS = {
     "ga4_id": "G-DR2GCEQM6F",             # Google Analytics 4 (vacío = sin medición)
     # URL de la implementación "Público" del Apps Script de presupuestos (termina en /exec).
     # Vacío = la agenda funciona como antes (solo WhatsApp), sin presupuesto automático.
+    # Panel interno de presupuestos (implementación "Panel" del Apps Script). Se entra por www.kairossalud.com.ar/portal
+    "portal_url": "https://script.google.com/macros/s/AKfycbyBZTnSDzHFVafbrgCO6WBZvZatVxGBopOg46ByjF4VYAKi6rF8wW2noegU65OlOt7N/exec",
     "presupuestos_url": "https://script.google.com/macros/s/AKfycbzokbsJ1FeCi29-TBEqMwgjB2ceSD3TSed_mbW0Os7fAzOMWP4nDM3nTDEwLpOf9tQy/exec",
 }
 # =====================================================
@@ -379,6 +381,23 @@ def build_domicilio():
     return pages
 
 
+def build_portal():
+    """Entrada al panel interno: www.kairossalud.com.ar/portal
+    No contiene datos: lleva al panel de Google, que pide la cuenta y solo deja entrar a las administradoras."""
+    url = html.escape(DATOS["portal_url"])
+    return f'''<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#567ebd" name="theme-color"/>
+<title>Portal interno · KAIROS Salud</title><meta name="robots" content="noindex,nofollow"/>
+<meta http-equiv="refresh" content="2;url={url}"/>
+<link rel="icon" href="../assets/brand/favicon.ico" sizes="any"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;800&amp;family=Nunito:wght@900&amp;display=swap" rel="stylesheet"/>
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f6fc;font-family:'DM Sans',sans-serif;color:#203957}}.box{{background:#fff;border:1px solid #e1e6f0;border-radius:24px;padding:40px 34px;max-width:420px;margin:20px;text-align:center;box-shadow:0 20px 60px #1d3e7114}}.brand{{font:900 40px Nunito,sans-serif;color:#567ebd;letter-spacing:-.07em}}.brand i{{font:italic 700 20px 'DM Sans';margin-left:6px;letter-spacing:-.02em}}h1{{font-size:20px;margin:18px 0 8px}}p{{color:#62748a;line-height:1.55;font-size:14px}}a.btn{{display:inline-block;margin-top:14px;background:#1d3e71;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:30px}}</style>
+</head><body><main class="box"><div class="brand">kairos<i>salud</i></div><h1>Portal interno de presupuestos</h1>
+<p>Acceso exclusivo para el equipo de KAIROS. Te vamos a pedir que inicies sesión con tu cuenta de Google autorizada.</p>
+<a class="btn" href="{url}">Entrar al portal ↗</a></main>
+<script>setTimeout(function(){{location.replace({json.dumps(DATOS["portal_url"])})}},800)</script></body></html>'''
+
+
 def build_404():
     t = page("404.html", 0, "Página no encontrada · KAIROS Salud", "La página que buscás no existe.",
              "No encontramos esta página", "Error 404",
@@ -399,6 +418,8 @@ def main():
     shutil.copytree("assets", f"{DIST}/assets")
     out = {"index.html": build_index(), "profesionales.html": build_profesionales(), "404.html": build_404()}
     out.update(build_domicilio())
+    if DATOS.get("portal_url"):
+        out["portal/index.html"] = build_portal()
     for p, content in out.items():
         os.makedirs(os.path.dirname(f"{DIST}/{p}") or DIST, exist_ok=True)
         open(f"{DIST}/{p}", "w", encoding="utf-8").write(content)
