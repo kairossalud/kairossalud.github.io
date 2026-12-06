@@ -9,6 +9,7 @@ Para cambiar datos de contacto o el dominio, editá solo el bloque DATOS.
 """
 import json, os, shutil, sys, html
 from datetime import date
+from urllib.parse import quote
 
 # ======================= DATOS =======================
 DATOS = {
@@ -24,7 +25,9 @@ DATOS = {
     "zonas": ["Hudson", "Berazategui", "Plátanos", "Ranelagh", "Gutiérrez", "El Pato",
               "Villa España", "Ezpeleta", "Quilmes", "Florencio Varela", "Avellaneda"],
     "habilitacion_aprobada": False,
-    "ga4_id": "G-DR2GCEQM6F",             # Google Analytics 4 (vacío = sin medición)
+    "ga4_id": "G-DR2GCEQM6F",
+    "form_enfermeria": "",                 # link público del Google Form de enfermería
+    "form_cuidadores": "",                 # link público del Google Form de cuidadores             # Google Analytics 4 (vacío = sin medición)
     # URL de la implementación "Público" del Apps Script de presupuestos (termina en /exec).
     # Vacío = la agenda funciona como antes (solo WhatsApp), sin presupuesto automático.
     # Panel interno de presupuestos (implementación "Panel" del Apps Script). Se entra por www.kairossalud.com.ar/portal
@@ -143,7 +146,12 @@ def build_index():
     t = t.replace(".hero h1{font-size:", ".hero .hero-title{font-size:")
     # WhatsApp oficial
     t = must_replace(t, "const CONFIG={whatsapp:''}; // REEMPLAZAR con el número oficial internacional sin '+', ej. 54911... No hay número real configurado.", f"const CONFIG={{whatsapp:'{WA}'}};")
-    t = must_replace(t, "WhatsApp oficial pendiente de configurar. El formulario todavía no envía mensajes.", "Al enviar se abre WhatsApp con tu consulta para que la revises antes de mandarla.")
+    # Presupuestos a domicilio: tarjetas que abren los Google Forms (si falta el link, abren WhatsApp)
+    wa_link = f"https://wa.me/{WA}?text=" + quote("Hola KAIROS Salud, quiero consultar por un servicio a domicilio.")
+    t = must_replace(t, "__FORM_ENF__", DATOS["form_enfermeria"] or wa_link)
+    t = must_replace(t, "__FORM_CUI__", DATOS["form_cuidadores"] or wa_link)
+    t = must_replace(t, "__WA_LINK__", wa_link)
+    t = must_replace(t, "</body>", "<script>document.querySelectorAll('.care-quote-card').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','presupuesto_domicilio_click',{servicio:a.dataset.servicio});});});</script></body>")
     # Enlaces internos a cada servicio domiciliario
     t = must_replace(t, '<div class="care-clean-footer"><span>¿Trabajás en cuidados domiciliarios?</span>',
                      '<nav aria-label="Servicios a domicilio" class="care-clean-footer"><span>Conocé cada servicio:</span>'
