@@ -3,26 +3,55 @@
   "desde": "2027-01-04",
   "semanas_visibles": 10,
   "horario": {
-    "lun": ["08:00", "19:00"],
-    "mar": ["08:00", "19:00"],
-    "mie": ["08:00", "19:00"],
-    "jue": ["08:00", "19:00"],
-    "vie": ["08:00", "19:00"],
-    "sab": ["08:00", "14:00"],
+    "lun": [
+      "08:00",
+      "20:00"
+    ],
+    "mar": [
+      "08:00",
+      "20:00"
+    ],
+    "mie": [
+      "08:00",
+      "20:00"
+    ],
+    "jue": [
+      "08:00",
+      "20:00"
+    ],
+    "vie": [
+      "08:00",
+      "20:00"
+    ],
+    "sab": [
+      "08:00",
+      "14:00"
+    ],
     "dom": null
   },
-  "consultorios": ["Consultorio A", "Consultorio B", "Consultorio C", "Consultorio D"],
+  "consultorios": [
+    "Consultorio A",
+    "Consultorio B",
+    "Consultorio C",
+    "Consultorio D",
+    "Consultorio E",
+    "Consultorio F"
+  ],
   "ocupado_semanal": {
     "Consultorio A": {},
     "Consultorio B": {},
     "Consultorio C": {},
-    "Consultorio D": {}
+    "Consultorio D": {},
+    "Consultorio E": {},
+    "Consultorio F": {}
   },
   "ocupado_fechas": {
     "Consultorio A": {},
     "Consultorio B": {},
     "Consultorio C": {},
-    "Consultorio D": {}
+    "Consultorio D": {},
+    "Consultorio E": {},
+    "Consultorio F": {}
   },
   "cerrado": []
 }
