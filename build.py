@@ -148,7 +148,7 @@ def build_index():
     wa_link = f"https://wa.me/{WA}?text=" + quote("Hola KAIROS Salud, quiero consultar por un servicio a domicilio.")
     t = must_replace(t, "__FORM_ENF__", DATOS["form_enfermeria"] or wa_link)
     t = must_replace(t, "__FORM_CUI__", DATOS["form_cuidadores"] or wa_link)
-    t = must_replace(t, "__WA_LINK__", wa_link)
+    t = must_replace(t, "__WA_LINK__", wa_link, -1)
     t = must_replace(t, "</body>", "<script>document.querySelectorAll('.care-quote-card').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','presupuesto_domicilio_click',{servicio:a.dataset.servicio});});});</script></body>")
     # Enlaces internos a cada servicio domiciliario
     t = must_replace(t, '<div class="care-clean-footer"><span>¿Trabajás en cuidados domiciliarios?</span>',
