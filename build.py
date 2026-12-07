@@ -186,7 +186,7 @@ def build_profesionales():
     t = must_replace(t, "const CONFIG={whatsapp:'',postulationFormUrl:''};", f"const CONFIG={{whatsapp:'{WA}',postulationFormUrl:''}};")
     t = t.replace("[Superficie] · [Ubicación dentro de la sede] · [Equipamiento por confirmar]", "Consultá medidas, equipamiento y horarios disponibles por WhatsApp.")
     t = t.replace('<a href="#modalidades">Modalidades</a>', '<a href="#modalidades">Modalidades</a><a href="#disponibilidad">Agenda</a>')
-    t = must_replace(t, "<li>Habilitación provincial del Ministerio de Salud</li>", "<li>Habilitación provincial</li>")
+    t = must_replace(t, "<li><span>07</span>Habilitación provincial del Ministerio de Salud</li>", "<li><span>07</span>Habilitación provincial</li>")
     t = must_replace(t, "</style>", ".consultorio-ph{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#eef4fb,#dfe9f5);color:#203b60;text-align:center}.consultorio-ph span{font-weight:800;font-size:1.3rem}.consultorio-ph small{color:#62748a}</style>", )
     # Agenda de alquiler de consultorios (reemplaza el formulario de texto)
     import re as _re
