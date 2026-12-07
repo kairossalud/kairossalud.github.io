@@ -240,6 +240,9 @@ FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-grid"><d
 PAGE_CSS = '''.svc-hero{padding:30px 0 10px}.svc-hero-inner{background:#e6eafd;border-radius:30px;padding:clamp(32px,6vw,80px)}.svc-hero h1{font-size:clamp(2.4rem,5.2vw,5rem);margin:18px 0 20px;max-width:900px}.svc-hero p{max-width:640px;color:#475d79;font-size:1.08rem}.crumbs{font-size:12px;color:var(--muted);margin-bottom:14px}.crumbs a{text-decoration:underline}.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.svc-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}.svc-card h2{font-size:clamp(1.6rem,2.6vw,2.3rem);margin-bottom:14px}.svc-card p{color:var(--muted)}.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.zonas span{background:#eef3fd;border-radius:30px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--navy)}.related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.related a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;font-weight:800;display:flex;justify-content:space-between}.related a span{color:var(--blue)}.notice-box{background:#fff5df;border:1px solid #ecd9b4;color:#634d29;border-radius:15px;padding:17px 21px;font-size:14px;margin-top:22px}.svc-steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px}.svc-steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}.svc-steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:#eaf0ff;color:var(--navy);display:grid;place-items:center;font-weight:800}@media(max-width:850px){.svc-grid,.related{grid-template-columns:1fr}}'''
 
 
+CR_JS = "<script>(function(){document.querySelectorAll('.cr-sec').forEach(function(s){var tr=s.querySelector('.cr-track'),bar=s.querySelector('.cr-bar span');if(!tr)return;function step(){var c=tr.querySelector('.cr-card');return c?c.getBoundingClientRect().width+16:320}s.querySelectorAll('.cr-btn').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:step()*(+b.dataset.d),behavior:'smooth'})})});function upd(){var m=tr.scrollWidth-tr.clientWidth;var p=m>0?tr.scrollLeft/m:1;bar.style.width=(18+82*p)+'%'}tr.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();var down=false,x0=0,s0=0,moved=false;tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=tr.scrollLeft;tr.classList.add('drag')});window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;tr.scrollLeft=s0-dx});window.addEventListener('pointerup',function(){if(!down)return;down=false;tr.classList.remove('drag')});})})();</script>"
+
+
 def page(path, depth, title, desc, h1, kicker, intro, cta_text, body, crumbs, faq=None, service=None, visual=None):
     r = rel(depth)
     graph = [org_schema(), breadcrumb(crumbs)]
@@ -261,10 +264,19 @@ def page(path, depth, title, desc, h1, kicker, intro, cta_text, body, crumbs, fa
         btns = (f'<a class="btn btn-blue sv-primary" href="{prim[1]}"' + (' rel="noopener" target="_blank"' if ext else '') + f' data-servicio="{v.get("svc","")}">{prim[0]} ↗</a>' if prim else "")
         btns += f'<a class="btn {"btn-white" if prim else "btn-blue"}" href="{wa}" rel="noopener" target="_blank">Consultar por WhatsApp ↗</a>'
         chips = "".join(f"<li>{c}</li>" for c in v.get("chips", []))
-        extra = v.get("cards", "") or (f'<ul class="sv2-chips">{chips}</ul>' if chips else "")
+        extra = v.get("cards", "")
+        car = v.get("carousel")
+        car_html = ""
+        if car:
+            cards = "".join(f'<li class="cr-card cr-{i % 3}"><span class="cr-n">{i + 1:02d}</span><strong>{a}</strong><p>{d}</p></li>' for i, (a, d) in enumerate(car))
+            car_html = (f'<section class="cr-sec"><div class="wrap"><div class="cr-head"><div><span class="eyebrow">{v.get("car_eyebrow", "Qué hacemos")}</span>'
+                        f'<h2>{v.get("car_title", "")}</h2></div><div class="cr-ctrl"><button aria-label="Anterior" class="cr-btn" data-d="-1" type="button">←</button>'
+                        f'<button aria-label="Siguiente" class="cr-btn" data-d="1" type="button">→</button></div></div></div>'
+                        f'<div class="cr-viewport"><ul class="cr-track">{cards}</ul></div><div class="wrap"><div class="cr-bar"><span></span></div>'
+                        f'<p class="cr-hint">Deslizá para ver más →</p></div></section>')
         hero_html = (f'<section class="home-hero sv2"><div class="wrap"><div class="hh-shell sv2-shell"><span aria-hidden="true" class="hh-blob hh-b1"></span><span aria-hidden="true" class="hh-blob hh-b2"></span>'
                      f'<div class="hh-head"><div class="crumbs sv2-crumbs">{crumbs_html}</div><span class="eyebrow hh-kicker">{kicker}</span><h1 class="hh-title sv2-title">{h1}</h1>'
-                     f'<p class="hh-sub">{intro}</p><div class="sv2-actions">{btns}</div></div>{extra}</div></div></section>')
+                     f'<p class="hh-sub">{intro}</p><div class="sv2-actions">{btns}</div></div>{extra}</div></div></section>' + car_html)
     else:
         hero_html = (f'<section class="svc-hero"><div class="wrap"><div class="svc-hero-inner"><div class="crumbs">{crumbs_html}</div><span class="eyebrow">{kicker}</span><h1>{h1}</h1><p>{intro}</p>'
                      f'<div class="hero-actions"><a class="btn btn-navy" href="{wa}" rel="noopener" target="_blank">Consultar por WhatsApp ↗</a><a class="btn btn-white" href="{r}#domicilio">Pedir presupuesto</a></div></div></div></section>')
@@ -285,6 +297,7 @@ def page(path, depth, title, desc, h1, kicker, intro, cta_text, body, crumbs, fa
 {faq_html}
 </main>
 {FOOTER.format(r=r, wa=wa, wa_num=WA, wa_vis=DATOS["whatsapp_visible"], dir=DIR_COMPLETA, maps=MAPS, anio=date.today().year)}
+{CR_JS}
 </body></html>'''
 
 
@@ -371,7 +384,14 @@ def build_domicilio():
         "Hola KAIROS Salud, quiero consultar por enfermería a domicilio.", body,
         [("Inicio", ""), ("A domicilio", "domicilio/"), ("Enfermería", "domicilio/enfermeria/")], faq, "Enfermería a domicilio",
         visual={"svc": "enfermeria", "primary": ("Pedir presupuesto", F_ENF),
-                "chips": ["Altas hospitalarias", "Postoperatorios", "Curaciones", "Inyecciones y sondas", "Turnos de horas, días o noches"]})
+                "car_title": "Lo que hace <em>una enfermera en casa.</em>", "carousel": [
+                    ("Altas hospitalarias", "Acompañamos la recuperación en casa después de una internación."),
+                    ("Postoperatorios", "Cuidados y controles en los días posteriores a una cirugía."),
+                    ("Curaciones", "Curación de heridas según la indicación de tu médico."),
+                    ("Inyecciones", "Aplicación de la medicación inyectable indicada."),
+                    ("Sondas", "Cuidado y manejo de sondas, según indicación médica."),
+                    ("Seguimiento", "Controles en casa de personas mayores."),
+                    ("Turnos", "Por horas, días o noches, según lo que necesites.")]})
 
     # Cuidadores
     faq = [("¿Qué hace una cuidadora a domicilio?", "Acompaña y asiste a la persona en actividades de la vida diaria: compañía, higiene y confort, alimentación, movilidad y acompañamiento a turnos o salidas."),
@@ -387,7 +407,13 @@ def build_domicilio():
         "Hola KAIROS Salud, quiero consultar por cuidadores a domicilio.", body,
         [("Inicio", ""), ("A domicilio", "domicilio/"), ("Cuidadores", "domicilio/cuidadores/")], faq, "Cuidadores a domicilio",
         visual={"svc": "cuidadores", "primary": ("Pedir presupuesto", F_CUI),
-                "chips": ["Compañía", "Higiene y confort", "Alimentación", "Movilidad", "Acompañamiento a turnos", "Por horas, fines de semana o todos los días"]})
+                "car_title": "Lo que hace <em>una cuidadora en casa.</em>", "carousel": [
+                    ("Compañía", "Presencia, charla y contención en el día a día."),
+                    ("Higiene y confort", "Ayuda con el aseo, el baño y el cambio de ropa."),
+                    ("Alimentación", "Asistencia en las comidas del día."),
+                    ("Movilidad", "Ayuda para moverse dentro y fuera de casa."),
+                    ("Turnos y salidas", "Acompañamiento a consultas médicas y salidas."),
+                    ("A tu medida", "Unas horas, fines de semana o todos los días.")]})
 
     # Acompañamiento terapéutico
     faq = [("¿Qué es el acompañamiento terapéutico?", "Es un dispositivo de apoyo en la vida cotidiana de una persona que está en tratamiento. El acompañante trabaja dentro de la estrategia definida por el profesional tratante."),
@@ -401,7 +427,13 @@ def build_domicilio():
         "Acompañantes terapéuticos que trabajan junto al profesional tratante, en la casa y la vida cotidiana de la persona.",
         "Hola KAIROS Salud, quiero consultar por acompañamiento terapéutico.", body,
         [("Inicio", ""), ("A domicilio", "domicilio/"), ("Acompañamiento terapéutico", "domicilio/acompanamiento-terapeutico/")], faq, "Acompañamiento terapéutico",
-        visual={"chips": ["En la rutina diaria", "En casa y espacios cotidianos", "Junto al profesional tratante", "Con confidencialidad"]})
+        visual={"car_title": "Lo que hace <em>un acompañante terapéutico.</em>", "carousel": [
+                    ("Rutina diaria", "Acompaña a la persona en las actividades de todos los días."),
+                    ("Espacios cotidianos", "En la casa y en los lugares de todos los días."),
+                    ("Junto al tratante", "Trabaja dentro de la estrategia del profesional a cargo."),
+                    ("Autonomía", "Favorece que la persona gane independencia."),
+                    ("Familia", "Apoyo y orientación para la familia."),
+                    ("Confidencialidad", "La información del tratamiento se maneja con reserva.")]})
 
     # Privacidad
     texto_formularios = ("Los formularios de consulta arman un mensaje que vos revisás y enviás desde tu WhatsApp. "
@@ -456,7 +488,11 @@ def build_404():
     # en GitHub Pages el 404 se sirve en cualquier ruta: usar rutas absolutas desde la raíz del sitio
     import re
     t = re.sub(r'(href|src)="(?!https?:|#|mailto:)([^"]*)"', lambda m: f'{m.group(1)}="{BASE}/{m.group(2)}"', t)
+    t = t.replace('href="#', 'href="' + BASE + '/#')
     return t.replace('<meta name="robots" content="index,follow"/>', '<meta name="robots" content="noindex"/>')
+
+
+import re as _re_mod
 
 
 def main():
@@ -469,10 +505,17 @@ def main():
     if DATOS.get("portal_url"):
         out["portal/index.html"] = build_portal()
     tema = open(f"{SRC}/tema.css", encoding="utf-8").read()
+    import time as _time
+    build_id = str(int(_time.time()))
+    # Siempre la versión nueva: si la página quedó en caché, se recarga sola una vez
+    fresco = ("<meta name=\"kairos-build\" content=\"" + build_id + "\"/><script>(function(){var b='" + build_id + "';"
+              "try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){"
+              "if(j&&j.v&&j.v!==b&&!sessionStorage.getItem('kv'+j.v)){sessionStorage.setItem('kv'+j.v,'1');location.reload()}}).catch(function(){})}catch(e){}})();</script>")
     for p, content in out.items():
         i = content.rfind("</head>")
         if i != -1:
-            content = content[:i] + "<style>" + tema + "</style>" + content[i:]
+            content = content[:i] + "<style>" + tema + "</style>" + fresco + content[i:]
+        content = _re_mod.sub(r'(assets/[\w\-./]+\.(?:css|js))"', lambda m: m.group(1) + "?v=" + build_id + '"', content)
         os.makedirs(os.path.dirname(f"{DIST}/{p}") or DIST, exist_ok=True)
         open(f"{DIST}/{p}", "w", encoding="utf-8").write(content)
     urls = ["", "domicilio/", "domicilio/enfermeria/", "domicilio/cuidadores/",
@@ -484,6 +527,7 @@ def main():
     robots = (f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n" if PROD
               else "User-agent: *\nDisallow: /\n")
     open(f"{DIST}/robots.txt", "w").write(robots)
+    open(f"{DIST}/version.json", "w").write(json.dumps({"v": build_id}))
     if PROD and DATOS["dominio_final"]:
         open(f"{DIST}/CNAME", "w").write(DATOS["dominio_final"].split("//")[1] + "\n")
     open(f"{DIST}/.nojekyll", "w").write("")
