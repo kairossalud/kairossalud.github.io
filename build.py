@@ -509,8 +509,9 @@ def main():
     build_id = str(int(_time.time()))
     # Siempre la versión nueva: si la página quedó en caché, se recarga sola una vez
     fresco = ("<meta name=\"kairos-build\" content=\"" + build_id + "\"/><script>(function(){var b='" + build_id + "';"
-              "try{fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){"
-              "if(j&&j.v&&j.v!==b&&!sessionStorage.getItem('kv'+j.v)){sessionStorage.setItem('kv'+j.v,'1');location.reload()}}).catch(function(){})}catch(e){}})();</script>")
+              "try{var u=new URL(location.href);fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){"
+              "if(!j||!j.v)return;if(j.v!==b){if(u.searchParams.get('_v')!==j.v){u.searchParams.set('_v',j.v);location.replace(u.toString())}}"
+              "else if(u.searchParams.has('_v')){u.searchParams.delete('_v');history.replaceState(null,'',u.toString())}}).catch(function(){})}catch(e){}})();</script>")
     for p, content in out.items():
         i = content.rfind("</head>")
         if i != -1:
