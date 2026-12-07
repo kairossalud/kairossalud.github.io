@@ -404,3 +404,4 @@ h1,h2,h3{font-family:'DM Sans',sans-serif}
 .join-note{margin:34px 0 0;padding-top:20px;border-top:1px solid rgba(29,62,113,.1);font-size:.9rem;color:#62748a;text-align:center}
 @media(max-width:960px){.amen{grid-template-columns:1fr}.join-cards,.join-steps{grid-template-columns:1fr}.join-steps li{padding-right:0;padding-bottom:20px}}
 @media(max-width:600px){.checks.amen-grid{grid-template-columns:1fr 1fr}.apply-option.join-card{min-height:320px}}
+.checks.amen-grid li{text-align:left!important;align-items:flex-start!important;justify-content:space-between!important}
