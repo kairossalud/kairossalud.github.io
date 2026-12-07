@@ -164,8 +164,8 @@ def build_index():
     # Footer con datos reales
     t = must_replace(t, '<p>Hudson, Berazategui · Zona Sur</p><a href="#domicilio">Consulta domiciliaria</a><a href="#turnos">Consulta por turnos</a><p class="smallnote">Contactos oficiales: a confirmar antes de publicar.</p>',
                      f'<p>{DATOS["direccion"]}<br/>{DATOS["localidad"]}, {DATOS["partido"]}</p><a href="https://wa.me/{WA}" rel="noopener" target="_blank">WhatsApp {DATOS["whatsapp_visible"]}</a><a href="{MAPS}" rel="noopener" target="_blank">Cómo llegar</a><a href="privacidad/">Privacidad</a>')
-    t = must_replace(t, '<a href="#domicilio">A domicilio</a><a href="#trabaja">Trabajá con KAIROS</a>',
-                     '<a href="#domicilio">A domicilio</a><a href="domicilio/">Servicios a domicilio</a><a href="#trabaja">Trabajá con KAIROS</a>')
+    t = must_replace(t, '<a href="#domicilio">A domicilio</a><a href="#trabaja">Trabajá con KAIROS</a><a href="#sede">Nuestra sede</a>',
+                     '<a href="#domicilio">A domicilio</a><a href="domicilio/">Servicios a domicilio</a><a href="#trabaja">Trabajá con KAIROS</a><a href="#sede">Nuestra sede</a>')
     # Ancho/alto de imágenes (evita saltos de diseño)
     for src, w, h in [("assets/sede-exterior.jpg", 825, 1100), ("assets/hero-clinica.jpg", 825, 1100),
                       ("assets/consultorio-4.jpg", 763, 508), ("assets/equipo.jpg", 1500, 844)]:
