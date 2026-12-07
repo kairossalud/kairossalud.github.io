@@ -372,7 +372,7 @@ def build_domicilio():
         [("Inicio", ""), ("A domicilio", "domicilio/")],
         visual={"word": "Cuidar", "img": "equipo.jpg", "img_alt": "Profesional de salud con uniforme de KAIROS",
                 "primary": ("Pedir presupuesto", r1 + "#domicilio"),
-                "facts": [("3", "Servicios: enfermería, cuidadores y acompañamiento terapéutico"), ("24 h", "Turnos de horas, días o noches"), ("Zona Sur", "Y también CABA y otras zonas")]})
+                "facts": [("3", "Servicios: enfermería, cuidadores y acompañamiento terapéutico"), ("Flexible", "Por horas, días o noches"), ("Zona Sur", "Y también CABA y otras zonas")]})
 
     # Enfermería
     faq = [("¿Qué diferencia hay entre una enfermera y una cuidadora?", "La enfermera realiza prestaciones propias de enfermería según su formación e indicación médica. La cuidadora acompaña y asiste en actividades de la vida diaria."),
