@@ -437,3 +437,4 @@ h1,h2,h3{font-family:'DM Sans',sans-serif}
 .care-extra nav.care-clean-footer{flex-basis:100%;justify-content:flex-start}
 @media(max-width:960px){#careQuote .care-quote-grid,.care-flow{grid-template-columns:1fr 1fr}.care-flow li{padding-bottom:22px}}
 @media(max-width:600px){#careQuote .care-quote-grid,.care-flow{grid-template-columns:1fr}.care-quote-card.svc-big{min-height:330px}}
+.svc-big .svc-body strong,.svc-big .svc-body small,.svc-big .cq-cta,.svc-big .cq-tag{grid-area:auto!important}.svc-big .cq-cta{gap:14px}
