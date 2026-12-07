@@ -207,3 +207,58 @@ h2 em,.closing-title em{font-style:normal;color:#567ebd}
 @media(max-width:960px){.chapter-inner{grid-template-columns:auto 1fr}.chapter-side{grid-column:1/-1}.spec-layout,.care-layout,.faq,.work-bento{grid-template-columns:1fr}.spec-aside,.care-aside,.faq-aside{position:static}.work-big{grid-template-columns:1fr}.work-photo{height:240px}.sede-bento{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}.sb-a{grid-row:span 1;grid-column:span 2}.sb-b{grid-column:span 1}}
 @media(max-width:600px){.chapter{padding:90px 0 20px}.chapter-num{font-size:4.6rem}.spec-list .special-grid{grid-template-columns:1fr}.sede-bento{grid-template-columns:1fr;grid-template-rows:none}.sede-bento figure{height:230px}.sb-a,.sb-b{grid-column:auto}.faq-list details p{padding-left:0}.care-quote-card{padding:24px 20px}.cq-cta{max-width:none}}
 @media(max-width:1200px){.work-big{grid-template-columns:1fr}.work-photo{height:240px}}
+/* ===== Trabajá con KAIROS: dos puertas ===== */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.door{position:relative;min-height:640px;border-radius:30px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end;padding:18px}
+.door-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.door-img-team{object-position:center 30%}
+.door:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,62,113,0) 35%,rgba(29,62,113,.35) 100%)}
+.door:hover .door-img{transform:scale(1.05)}
+.door-num{position:absolute;top:22px;left:26px;font-size:5.5rem;font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,249,.9)}
+.door-tag{position:absolute;top:26px;right:22px;background:rgba(255,255,249,.75);backdrop-filter:blur(10px);padding:6px 12px;border-radius:30px;font-size:11px;font-weight:600;color:#1d3e71}
+.door-glass{width:100%;background:rgba(255,255,249,.8);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:clamp(22px,2.6vw,34px)}
+.door-glass h3{font-size:clamp(1.6rem,2.4vw,2.3rem);font-weight:500;margin:12px 0 10px}
+.door-glass p{color:#4a6283;margin:0 0 18px}
+.door-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.door .work-rows{border-top:1px solid rgba(29,62,113,.18)}
+.door .work-rows a{padding:16px 2px;border-bottom-color:rgba(29,62,113,.18)}
+.door .work-rows a span{font-size:1rem}.door .work-rows a strong{font-size:1.15rem}
+.door .work-rows a b{background:#b7d1ed}
+.work-section{padding:30px 0 110px}
+/* ===== Profesionales: showroom de consultorios ===== */
+.showroom{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,3vw,40px);margin:36px 0 24px;align-items:stretch}
+.sr-stage{position:relative;border-radius:28px;overflow:hidden;min-height:540px;background:#b7d1ed}
+.sr-frame{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform 1.2s ease;pointer-events:none}
+.sr-frame.is-active{opacity:1;transform:none;pointer-events:auto}
+.sr-frame img{width:100%;height:100%;object-fit:cover}
+.sr-frame figcaption{position:absolute;left:18px;top:18px;background:rgba(255,255,249,.8);backdrop-filter:blur(10px);padding:7px 13px;border-radius:30px;font-size:12px;font-weight:600;color:#1d3e71}
+.sr-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#b7d1ed,#e2edf8)}
+.sr-ph span{font-size:clamp(7rem,14vw,12rem);font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:2px #567ebd}
+.sr-ph small{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#1d3e71}
+.sr-hud{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.sr-count{background:rgba(255,255,249,.82);backdrop-filter:blur(10px);border-radius:30px;padding:9px 16px;font-size:13px;color:#4a6283}.sr-count b{color:#1d3e71}
+.sr-navs{display:flex;gap:8px}
+.sr-nav{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,249,.85);backdrop-filter:blur(10px);color:#1d3e71;font-size:1.1rem;transition:background .3s,color .3s}
+.sr-nav:hover{background:#567ebd;color:#fff}
+.sr-panel{display:flex;flex-direction:column}
+.sr-list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid rgba(29,62,113,.14)}
+.sr-item{width:100%;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;background:none;border:0;border-bottom:1px solid rgba(29,62,113,.14);padding:14px 6px;text-align:left;color:#1d3e71;transition:background .3s,padding .3s}
+.sr-letter{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(86,126,189,.5);color:#567ebd;font-weight:500;font-size:1.1rem;transition:all .3s}
+.sr-name{font-size:1.1rem;font-weight:500;display:grid}.sr-name small{font-size:.8rem;color:#62748a;font-weight:500;letter-spacing:.04em}
+.sr-arrow{color:#567ebd;opacity:0;transform:translateX(-6px);transition:all .3s}
+.sr-item:hover{padding-left:12px}
+.sr-item.is-active{background:rgba(183,209,237,.4)}
+.sr-item.is-active .sr-letter{background:#567ebd;border-color:#567ebd;color:#fff}
+.sr-item.is-active .sr-arrow,.sr-item:hover .sr-arrow{opacity:1;transform:none}
+.sr-detail{margin-top:auto;padding-top:22px}.sr-detail p{color:#4a6283;margin:0 0 14px}
+.sr-detail .btn{width:100%}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;list-style:none;padding:0;margin:34px 0 10px;border-top:1px solid rgba(29,62,113,.14)}
+.checks li{padding:16px 0 16px 30px;border-bottom:1px solid rgba(29,62,113,.14);position:relative;color:#1d3e71;font-weight:500}
+.checks li:before{content:'';position:absolute;left:2px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;border:1.5px solid #567ebd;background:radial-gradient(circle,#567ebd 0 3px,transparent 4px)}
+/* Profesionales: postulaciones */
+#equipo-domicilio.final{background:#b7d1ed}
+#equipo-domicilio .card{background:rgba(255,255,249,.8);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:clamp(22px,3vw,38px)}
+.apply-steps{margin:28px 0 8px 18px;border-left-color:rgba(29,62,113,.3)}
+.apply-steps li:before{background:#b7d1ed}
+@media(max-width:960px){.doors,.showroom{grid-template-columns:1fr}.door{min-height:560px}.sr-stage{min-height:380px}.checks{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.door{min-height:520px;padding:12px}.door-num{font-size:4rem}.sr-stage{min-height:300px}.checks{grid-template-columns:1fr}}

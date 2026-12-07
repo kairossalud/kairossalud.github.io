@@ -187,15 +187,6 @@ def build_profesionales():
     t = t.replace("[Superficie] · [Ubicación dentro de la sede] · [Equipamiento por confirmar]", "Consultá medidas, equipamiento y horarios disponibles por WhatsApp.")
     t = t.replace('<a href="#modalidades">Modalidades</a>', '<a href="#modalidades">Modalidades</a><a href="#disponibilidad">Agenda</a>')
     t = must_replace(t, "<li>Habilitación provincial del Ministerio de Salud</li>", "<li>Habilitación provincial</li>")
-    # Consultorios E y F (sin foto todavía: bloque de marca, no se reutilizan fotos de otros espacios)
-    extra = ""
-    for n, letra in ((5, "E"), (6, "F")):
-        extra += (f'<article class="consultorio-card"><div class="consultorio-ph" role="img" aria-label="Foto del consultorio {letra} próximamente">'
-                  f'<span>Consultorio {letra}</span><small>Fotos próximamente</small></div><div class="consultorio-body"><span class="pill">ESPACIO 0{n}</span>'
-                  f'<h3>Consultorio {letra}</h3><p>Consultá medidas, equipamiento y horarios disponibles por WhatsApp.</p>'
-                  f'<a class="btn consultorio-select" data-consultorio="Consultorio {letra}" href="#disponibilidad">Consultar este consultorio ↗</a></div></article>')
-    i = t.index('<h3>Consultorio D</h3>'); j = t.index('</article>', i) + len('</article>')
-    t = t[:j] + extra + t[j:]
     t = must_replace(t, "</style>", ".consultorio-ph{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#eef4fb,#dfe9f5);color:#203b60;text-align:center}.consultorio-ph span{font-weight:800;font-size:1.3rem}.consultorio-ph small{color:#62748a}</style>", )
     # Agenda de alquiler de consultorios (reemplaza el formulario de texto)
     import re as _re
