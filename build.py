@@ -182,7 +182,7 @@ def build_profesionales():
     schema = {"@context": "https://schema.org", "@graph": [org_schema(),
               breadcrumb([("Inicio", ""), ("Para profesionales", "profesionales.html")])]}
     t = must_replace(t, "<style>", head_extra("profesionales.html", title, desc, 0, schema) + "<style>")
-    t = must_replace(t, '<h1>Tu espacio para atender, en KAIROS.</h1>', '<h1>Alquiler de consultorios en Hudson, Berazategui.</h1><p class="lead" style="margin-top:14px;font-weight:700">Tu espacio para atender, en KAIROS.</p>')
+    t = must_replace(t, '<span class="eyebrow pro-kicker">KAIROS Salud · Hudson</span>', '<h1 class="eyebrow pro-kicker">Alquiler de consultorios en Hudson, Berazategui</h1>')
     t = must_replace(t, "const CONFIG={whatsapp:'',postulationFormUrl:''};", f"const CONFIG={{whatsapp:'{WA}',postulationFormUrl:''}};")
     t = t.replace("[Superficie] · [Ubicación dentro de la sede] · [Equipamiento por confirmar]", "Consultá medidas, equipamiento y horarios disponibles por WhatsApp.")
     t = t.replace('<a href="#modalidades">Modalidades</a>', '<a href="#modalidades">Modalidades</a><a href="#disponibilidad">Agenda</a>')
@@ -197,7 +197,7 @@ def build_profesionales():
     aviso_form = ("La solicitud no reserva automáticamente. Con tus datos preparamos un presupuesto personalizado que revisamos y te enviamos por WhatsApp. No incluyas información de pacientes."
                   if DATOS["presupuestos_url"] else
                   "La solicitud no reserva automáticamente: te confirmamos disponibilidad y valores por WhatsApp. No incluyas información de pacientes.")
-    section = f'''<section id="disponibilidad"><div class="wrap"><div class="section-title"><span class="eyebrow">Agenda de consultorios</span><h2>Elegí consultorio, modalidad y horarios.</h2><p>Armá tu solicitud en pocos pasos y enviánosla por WhatsApp. Te confirmamos disponibilidad y valores de forma personalizada.</p></div>
+    section = f'''<section id="disponibilidad"><div class="wrap"><div class="section-title"><span class="eyebrow">Agenda de consultorios</span><h2>Elegí consultorio,<br/><em>modalidad y horarios.</em></h2><p>Armá tu solicitud en pocos pasos y enviánosla por WhatsApp. Te confirmamos disponibilidad y valores de forma personalizada.</p></div>
 <div class="ag-layout"><div class="ag-panel">
 <div class="ag-step"><span>1</span><div style="min-width:0"><h3>Consultorio</h3><div class="ag-rooms">{room_btns}</div></div></div>
 <div class="ag-step"><span>2</span><div style="min-width:0"><h3>¿Cómo querés alquilar?</h3><div class="ag-modes">
