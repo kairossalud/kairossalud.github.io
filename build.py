@@ -140,10 +140,8 @@ def build_index():
     # H1 con palabra clave sin cambiar el diseño: la línea chica pasa a ser el H1
     h1 = ("Centro de salud multidisciplinario en Hudson, Berazategui" if DATOS["habilitacion_aprobada"]
           else "Consultorios y salud a domicilio en Hudson, Berazategui")
-    t = must_replace(t, '<span class="eyebrow" style="color:#edf1ff">Hudson · Zona Sur</span><h1>Tu salud, <em>en el lugar</em> que necesitás.</h1>',
-                     f'<h1 class="eyebrow hero-kicker" style="color:#edf1ff">{h1}</h1><p class="hero-title">Tu salud, <em>en el lugar</em> que necesitás.</p>')
-    t = must_replace(t, ".hero h1{margin:26px 0 24px}.hero h1 em{", ".hero .hero-title{margin:26px 0 24px;font-size:clamp(3.35rem,6.6vw,7.1rem);font-weight:700;letter-spacing:-.055em;line-height:1.08}h1.hero-kicker{font-size:12px;line-height:1.5;letter-spacing:.17em;margin:0;max-width:520px}.hero .hero-title em{")
-    t = t.replace(".hero h1{font-size:", ".hero .hero-title{font-size:")
+    t = must_replace(t, '<span class="eyebrow hh-kicker">Hudson · Zona Sur</span>',
+                     f'<h1 class="eyebrow hh-kicker">{h1}</h1>')
     # WhatsApp oficial
     t = must_replace(t, "const CONFIG={whatsapp:''}; // REEMPLAZAR con el número oficial internacional sin '+', ej. 54911... No hay número real configurado.", f"const CONFIG={{whatsapp:'{WA}'}};")
     # Presupuestos a domicilio: tarjetas que abren los Google Forms (si falta el link, abren WhatsApp)
