@@ -554,3 +554,41 @@ h1,h2,h3{font-family:'DM Sans',sans-serif}
 .cr-bar span{display:block;height:100%;width:20%;background:#567ebd;border-radius:2px;transition:width .2s}
 .cr-hint{font-size:.85rem;color:#62748a;margin:12px 0 0}
 @media(max-width:600px){.cr-viewport{padding-left:16px}.cr-ctrl{display:none}.cr-card{flex-basis:78%;min-height:300px}}
+/* ===== Amplitud: intro de sección, filas de servicios, zigzag ===== */
+.anchor{position:relative;top:-20px;height:0}
+.sec-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,90px);align-items:end;padding-bottom:clamp(36px,4vw,56px);margin-bottom:clamp(36px,4vw,56px);border-bottom:1px solid rgba(29,62,113,.12)}
+.sec-intro h2{margin:18px 0 0;font-size:clamp(2.6rem,5vw,4.8rem);font-weight:500;letter-spacing:-.045em;line-height:1.02}
+.sec-intro h2 em,.zz h3 em{font-style:normal;color:#567ebd}
+.sec-intro p{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#4a6283;margin:0;max-width:480px}
+.dom2{padding:clamp(110px,12vw,170px) 0 clamp(90px,10vw,140px)!important}
+.dom-rows{border-top:1px solid rgba(29,62,113,.12)}
+.care-quote-card.dom-row,.dom-row{display:grid!important;grid-template-columns:90px 1fr auto;align-items:center;gap:clamp(16px,3vw,50px);min-height:0;background:transparent!important;border:0!important;border-bottom:1px solid rgba(29,62,113,.12)!important;border-radius:0!important;padding:clamp(30px,3.4vw,46px) 6px!important;color:#1d3e71;box-shadow:none!important;backdrop-filter:none!important;position:relative;transition:padding .4s,background .4s}
+.dom-row:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#b7d1ed,rgba(183,209,237,.25));opacity:0;transition:opacity .4s;z-index:0;border-radius:22px}
+.dom-row>*{position:relative;z-index:1}
+.dom-row:hover{padding-left:28px!important;padding-right:28px!important}
+.dom-row:hover:before{opacity:1}
+.dom-n{font-size:clamp(2.4rem,3.6vw,3.4rem);font-weight:300;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.3px #567ebd;line-height:1}
+.dom-t{display:grid;gap:8px}
+.dom-t strong{font-size:clamp(1.7rem,2.8vw,2.6rem)!important;font-weight:500!important;letter-spacing:-.04em;line-height:1.05;color:#1d3e71!important}
+.dom-t small{font-size:1.05rem!important;color:#4a6283!important;max-width:560px}
+.dom-cta{display:inline-flex;align-items:center;gap:14px;background:#567ebd;color:#fff;border-radius:100px;padding:15px 24px;font-weight:600;white-space:nowrap;transition:background .3s}
+.dom-row-alt .dom-cta{background:transparent;color:#1d3e71;border:1px solid rgba(29,62,113,.25)}
+.dom-row:hover .dom-cta b{transform:translateX(5px)}.dom-cta b{transition:transform .3s}
+.dom2 .care-how{margin-top:clamp(60px,7vw,100px)}
+.work2{padding:clamp(100px,12vw,160px) 0!important;background:#fffff9}
+.zz{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,110px);align-items:center;margin-bottom:clamp(70px,9vw,130px)}
+.zz:last-child{margin-bottom:0}
+.zz-rev .zz-img{order:2}
+.zz-img{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3.4}
+.zz-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.zz:hover .zz-img img{transform:scale(1.04)}
+.zz-rev .zz-img img{object-position:center 30%}
+.zz-img figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,249,.82);backdrop-filter:blur(10px);padding:6px 12px;border-radius:30px;font-size:11px;font-weight:600;color:#1d3e71}
+.zz-txt h3{font-size:clamp(2.2rem,4vw,3.6rem);font-weight:500;letter-spacing:-.045em;line-height:1.04;margin:18px 0 18px;color:#1d3e71}
+.zz-txt>p{font-size:1.1rem;color:#4a6283;max-width:460px;margin:0 0 30px}
+.zz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.zz .work-rows{border-top:1px solid rgba(29,62,113,.15);max-width:520px}
+.zz .work-rows a{padding:22px 2px}
+.zz .work-rows a span{font-size:1rem;color:#4a6283}.zz .work-rows a strong{font-size:1.35rem;font-weight:500;color:#1d3e71}
+.zz .work-rows a b{background:#b7d1ed}
+@media(max-width:900px){.sec-intro,.zz{grid-template-columns:1fr}.zz-rev .zz-img{order:0}.care-quote-card.dom-row,.dom-row{grid-template-columns:56px 1fr}.dom-cta{grid-column:2;justify-self:start}}
