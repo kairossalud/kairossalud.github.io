@@ -519,3 +519,16 @@ h1,h2,h3{font-family:'DM Sans',sans-serif}
 .sv2-meta a{color:#1d3e71;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(86,126,189,.5)}
 .sv2-meta a:hover{color:#567ebd}
 @media(max-width:760px){.sv2-meta{grid-template-columns:1fr}}
+.sv2{padding:24px 0 30px}
+.sv2 .hh-shell{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding-left:clamp(22px,5vw,72px);padding-right:clamp(22px,5vw,72px);padding-bottom:clamp(44px,5vw,72px)}
+.sv2 .hh-blob{position:absolute;border-radius:50%;filter:blur(80px);z-index:-1;opacity:.35;animation:hhFloat 14s ease-in-out infinite alternate}
+.sv2 .hh-b1{width:420px;height:420px;top:-140px;left:-120px}.sv2 .hh-b2{width:380px;height:380px;bottom:-160px;right:-100px;animation-delay:-7s}
+.sv2 .hh-head{text-align:center;max-width:900px;margin:0 auto}
+.sv2 .hh-kicker{display:inline-flex;justify-content:center;animation:hhUp .7s ease both}
+.sv2 .hh-title{font-weight:500;letter-spacing:-.045em;line-height:1.04;color:#1d3e71}
+.sv2 .hh-sub{margin:0 auto;max-width:640px;animation:hhUp .8s .4s ease both}
+@keyframes hhUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes hhFloat{to{transform:translate(40px,30px) scale(1.08)}}
+.sv2 .svc-word{position:absolute;right:-.06em;bottom:-.2em;font-weight:300;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5);pointer-events:none;transition:transform .6s}
+.sv2 .svc-body{margin-top:auto;display:grid;gap:10px;position:relative}
+.sv2 .cq-tag{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
