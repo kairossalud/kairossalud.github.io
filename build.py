@@ -26,8 +26,8 @@ DATOS = {
               "Villa España", "Ezpeleta", "Quilmes", "Florencio Varela", "Avellaneda"],
     "habilitacion_aprobada": False,
     "ga4_id": "G-DR2GCEQM6F",
-    "form_enfermeria": "",                 # link público del Google Form de enfermería
-    "form_cuidadores": "",                 # link público del Google Form de cuidadores             # Google Analytics 4 (vacío = sin medición)
+    "form_enfermeria": "https://docs.google.com/forms/d/e/1FAIpQLSfX6CgVieQs3joz4fXY2l_q_hNip1pGE4F_eEbVyt41Q3H5zw/viewform",                 # link público del Google Form de enfermería
+    "form_cuidadores": "https://docs.google.com/forms/d/e/1FAIpQLSeDtS3U9-0AtY8Gg5fC--PoF-mwQRU4e9uiT7vwdiPCnFqfmg/viewform",                 # link público del Google Form de cuidadores             # Google Analytics 4 (vacío = sin medición)
     # URL de la implementación "Público" del Apps Script de presupuestos (termina en /exec).
     # Vacío = la agenda funciona como antes (solo WhatsApp), sin presupuesto automático.
     # Panel interno de presupuestos (implementación "Panel" del Apps Script). Se entra por www.kairossalud.com.ar/portal
