@@ -500,3 +500,22 @@ h1,h2,h3{font-family:'DM Sans',sans-serif}
 .sv-hub-card .svc-word{font-size:clamp(4rem,7vw,6.5rem)}
 @media(max-width:960px){.sv-stage.sv-has-photo{grid-template-columns:1fr}.sv-photo{min-height:280px;order:-1}.sv-photo:before{background:linear-gradient(0deg,#c3d8ef 0%,rgba(195,216,239,0) 30%)}.sv-tiles,.sv-others,.sv-hub{grid-template-columns:1fr 1fr}.sv-cover-inner{grid-template-columns:1fr}}
 @media(max-width:600px){.sv-tiles,.sv-others,.sv-hub{grid-template-columns:1fr}.sv-hub-card{min-height:340px}}
+/* ===== Servicios a domicilio v3: cortas y premium ===== */
+.sv2 .sv2-shell{padding-top:clamp(48px,6vw,90px)}
+.sv2-crumbs{font-size:13px;color:#3a5478;margin-bottom:22px;animation:hhUp .6s ease both}.sv2-crumbs a{text-decoration:underline;text-underline-offset:3px}
+.sv2-title{font-size:clamp(2.7rem,6vw,5.6rem)!important;margin:22px 0 18px!important;animation:hhUp .8s .15s ease both}
+.sv2-title em{font-style:normal;color:#567ebd}
+.sv2-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px;animation:hhUp .8s .6s ease both}
+.sv2-chips{list-style:none;padding:0;margin:clamp(40px,5vw,60px) auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;animation:hhUp .8s .8s ease both}
+.sv2-chips li{background:rgba(255,255,249,.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:100px;padding:12px 20px;font-weight:500;color:#1d3e71;font-size:1rem}
+.sv2 .sv-hub{margin-top:clamp(40px,5vw,60px);animation:hhUp .8s .8s ease both}
+.sv2 .sv-hub-card{min-height:340px;text-align:left}
+.sv2-band{padding:80px 0 40px}
+.sv2-row .care-flow{margin-top:18px}
+.sv2-meta{display:grid;grid-template-columns:1fr 1fr;gap:20px 50px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(29,62,113,.12)}
+.sv2-meta p{margin:0;color:#4a6283;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sv2-meta .eyebrow{flex-basis:100%;margin-bottom:6px}
+.sv2-meta strong{color:#1d3e71;font-weight:500}
+.sv2-meta a{color:#1d3e71;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(86,126,189,.5)}
+.sv2-meta a:hover{color:#567ebd}
+@media(max-width:760px){.sv2-meta{grid-template-columns:1fr}}
