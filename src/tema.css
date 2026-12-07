@@ -105,3 +105,4 @@ h3{font-weight:600;letter-spacing:-.02em}
 .footer a:not(.brand){font-weight:500}
 .float-wa{font-weight:600;letter-spacing:.01em;box-shadow:0 12px 30px rgba(86,126,189,.35)}
 @media(max-width:600px){.section{padding:80px 0}.block-band-inner{padding:26px}.hh-card,.hh-card-main{padding:26px 22px}}
+.hh-btn{white-space:nowrap;padding:14px 22px}
