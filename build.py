@@ -436,7 +436,11 @@ def main():
     out.update(build_domicilio())
     if DATOS.get("portal_url"):
         out["portal/index.html"] = build_portal()
+    tema = open(f"{SRC}/tema.css", encoding="utf-8").read()
     for p, content in out.items():
+        i = content.rfind("</head>")
+        if i != -1:
+            content = content[:i] + "<style>" + tema + "</style>" + content[i:]
         os.makedirs(os.path.dirname(f"{DIST}/{p}") or DIST, exist_ok=True)
         open(f"{DIST}/{p}", "w", encoding="utf-8").write(content)
     urls = ["", "domicilio/", "domicilio/enfermeria/", "domicilio/cuidadores/",

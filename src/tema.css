@@ -1,0 +1,41 @@
+/* Paleta KAIROS: principal #b7d1ed · secundario #fffff9 · detalles #567ebd */
+:root{--principal:#b7d1ed;--fondo:#fffff9;--acento:#567ebd;--cream:#fffff9;--lilac:#567ebd;--sky:#b7d1ed;--line:#d3e2f2}
+body{background:#fffff9}
+.topbar{background:#b7d1ed;color:#1d3e71}
+.header{background:#fffff9ee;border-bottom-color:#b7d1ed}
+.eyebrow{color:#567ebd}.eyebrow:before{background:#567ebd}
+.btn-blue,.btn-navy,.hh-btn,.float-wa,.toast,a.btn{background:#567ebd;color:#fff}
+.btn-white{background:#fffff9;color:#1d3e71}
+.btn-lilac{background:#b7d1ed;color:#1d3e71}
+.btn-outline{border-color:#567ebd;color:#1d3e71}
+.filter[aria-pressed=true],.ag-cell.selected,.ag-room.chosen,.ag-slot.chosen,.calendar-cell.selected,.time-slot.chosen{background:#567ebd;border-color:#567ebd;color:#fff}
+/* Portada */
+.hh-shell{background:linear-gradient(160deg,#b7d1ed 0%,#c9ddf2 55%,#e2edf8 100%)}
+.hh-b1{background:#fffff9;opacity:.45}.hh-b2{background:#9fc0e6;opacity:.5}
+.hh-accent{color:#567ebd}.hh-swoosh path{stroke:#fffff9}
+.hh-sub{color:#2f4a6d}
+.hh-card,.hh-card-main{background:#fffff9;border:1px solid #fffff9}
+.hh-card-main{border:2px solid #567ebd}
+.hh-card-main .hh-card-title{color:#1d3e71}.hh-card-main .hh-card-text{color:#526781}
+.hh-card-main .hh-btn{background:#567ebd;color:#fff}
+/* Franjas numeradas */
+.block-band-inner{background:#b7d1ed;color:#1d3e71}
+.block-band h2{color:#1d3e71}.block-band p{color:#2f4a6d}.block-band .eyebrow{color:#567ebd}
+.block-band .btn-outline{color:#1d3e71;border-color:#567ebd}
+.block-num{background:#567ebd;color:#fff}
+/* Secciones y tarjetas */
+.section.soft{background:#b7d1ed}.section.cream{background:#fffff9}
+.path-card:first-child,.path-card:last-child,.services-grid .path-card:nth-child(2),.services-grid .path-card:nth-child(3),.booking-visual,.location-note,.testimonials,.svc-hero-inner,.hero-grid{background:#b7d1ed}
+.booking-visual:after{color:#fffff9}
+.specialty,.booking-panel,.wa-form,.care-service,.care-quote,.care-quote-card,.apply-option,.svc-card,.related a,.mode,.ag-panel,.testimonials article,.field input,.field select,.field textarea,.search,.filter,.time-slot,.ag-slot,.ag-room,.ag-mode{background:#fffff9}
+.section.soft .specialty,.section.soft .booking-panel,.section.soft .wa-form,.section.soft .care-quote{border-color:#fffff9}
+.specialty:hover{background:#e3eef9;border-color:#567ebd}
+.care-quote-icon,.apply-icon,.hh-icon,.care-service b,.mini-feature b,.steps b,.ag-step>span,.wizard-step>span,.svc-steps li:before{background:#b7d1ed;color:#1d3e71}
+.chip,.zonas span{background:#fffff9;border-color:#b7d1ed}
+.consultorio-ph{background:linear-gradient(135deg,#e2edf8,#b7d1ed)}
+.detail-header,.ag-head{background:#e2edf8}
+/* Pie */
+.footer{background:#b7d1ed;color:#1d3e71}
+.footer p,.footer a:not(.brand),.footer h3{color:#1d3e71}
+.footer .brand-name,.footer .brand-sub{color:#567ebd}
+.footer-bottom{border-top-color:#567ebd55}
