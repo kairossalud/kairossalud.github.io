@@ -23,7 +23,7 @@ DATOS = {
     "dominio_final": "https://www.kairossalud.com.ar",   # cambiar si se compra otro
     "url_prueba": "https://kairossalud.github.io",       # se ajusta al nombre real de la cuenta
     "zonas": ["Hudson", "Berazategui", "Plátanos", "Ranelagh", "Gutiérrez", "El Pato",
-              "Villa España", "Ezpeleta", "Quilmes", "Florencio Varela", "Avellaneda"],
+              "Villa España", "Ezpeleta", "Quilmes", "Florencio Varela", "Avellaneda", "CABA"],
     "habilitacion_aprobada": False,
     "ga4_id": "G-DR2GCEQM6F",
     "form_enfermeria": "https://docs.google.com/forms/d/e/1FAIpQLSfX6CgVieQs3joz4fXY2l_q_hNip1pGE4F_eEbVyt41Q3H5zw/viewform",                 # link público del Google Form de enfermería
@@ -240,7 +240,7 @@ FOOTER = '''<footer class="footer"><div class="wrap"><div class="footer-grid"><d
 PAGE_CSS = '''.svc-hero{padding:30px 0 10px}.svc-hero-inner{background:#e6eafd;border-radius:30px;padding:clamp(32px,6vw,80px)}.svc-hero h1{font-size:clamp(2.4rem,5.2vw,5rem);margin:18px 0 20px;max-width:900px}.svc-hero p{max-width:640px;color:#475d79;font-size:1.08rem}.crumbs{font-size:12px;color:var(--muted);margin-bottom:14px}.crumbs a{text-decoration:underline}.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.svc-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}.svc-card h2{font-size:clamp(1.6rem,2.6vw,2.3rem);margin-bottom:14px}.svc-card p{color:var(--muted)}.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.zonas span{background:#eef3fd;border-radius:30px;padding:8px 13px;font-size:13px;font-weight:700;color:var(--navy)}.related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.related a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;font-weight:800;display:flex;justify-content:space-between}.related a span{color:var(--blue)}.notice-box{background:#fff5df;border:1px solid #ecd9b4;color:#634d29;border-radius:15px;padding:17px 21px;font-size:14px;margin-top:22px}.svc-steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px}.svc-steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}.svc-steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:#eaf0ff;color:var(--navy);display:grid;place-items:center;font-weight:800}@media(max-width:850px){.svc-grid,.related{grid-template-columns:1fr}}'''
 
 
-def page(path, depth, title, desc, h1, kicker, intro, cta_text, body, crumbs, faq=None, service=None):
+def page(path, depth, title, desc, h1, kicker, intro, cta_text, body, crumbs, faq=None, service=None, visual=None):
     r = rel(depth)
     graph = [org_schema(), breadcrumb(crumbs)]
     if service:
@@ -254,10 +254,26 @@ def page(path, depth, title, desc, h1, kicker, intro, cta_text, body, crumbs, fa
     schema = {"@context": "https://schema.org", "@graph": graph}
     wa = wa_link(cta_text)
     crumbs_html = " › ".join(f'<a href="{r}{p}">{n}</a>' for n, p in crumbs[:-1]) + f" › {crumbs[-1][0]}"
+    if visual:
+        v = visual
+        prim = v.get("primary")
+        ext = prim and prim[1].startswith("http")
+        btns = (f'<a class="btn btn-blue sv-primary" href="{prim[1]}"' + (' rel="noopener" target="_blank"' if ext else '') + f' data-servicio="{v.get("svc","")}">{prim[0]} ↗</a>' if prim else "")
+        btns += f'<a class="btn {"btn-white" if prim else "btn-blue"}" href="{wa}" rel="noopener" target="_blank">Consultar por WhatsApp ↗</a>'
+        art = (f'<figure class="sv-photo"><img alt="{v["img_alt"]}" src="{r}assets/{v["img"]}"/><figcaption>Imagen ilustrativa</figcaption></figure>'
+               if v.get("img") else "")
+        facts = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in v.get("facts", []))
+        hero_html = (f'<section class="sv-hero"><div class="wrap"><div class="sv-stage{' sv-has-photo' if art else ''}"><div class="sv-copy"><div class="crumbs">{crumbs_html}</div>'
+                     f'<span class="eyebrow">{kicker}</span><h1>{h1}</h1><p class="sv-lead">{intro}</p><div class="sv-actions">{btns}</div></div>{art}'
+                     f'<span aria-hidden="true" class="sv-word">{v.get("word","")}</span></div>'
+                     + (f'<dl class="pro-facts sv-facts">{facts}</dl>' if facts else "") + '</div></section>')
+    else:
+        hero_html = (f'<section class="svc-hero"><div class="wrap"><div class="svc-hero-inner"><div class="crumbs">{crumbs_html}</div><span class="eyebrow">{kicker}</span><h1>{h1}</h1><p>{intro}</p>'
+                     f'<div class="hero-actions"><a class="btn btn-navy" href="{wa}" rel="noopener" target="_blank">Consultar por WhatsApp ↗</a><a class="btn btn-white" href="{r}#domicilio">Pedir presupuesto</a></div></div></div></section>')
     faq_html = ""
     if faq:
-        faq_html = ('<section class="section" id="preguntas"><div class="wrap faq"><div><span class="eyebrow">Preguntas frecuentes</span>'
-                    f'<h2>Lo que más nos consultan.</h2></div><div>'
+        faq_html = ('<section class="section" id="preguntas"><div class="wrap faq"><div class="faq-aside"><span class="eyebrow">Preguntas frecuentes</span>'
+                    f'<h2>Lo que más<br/><em>nos consultan.</em></h2><p>¿Te queda alguna duda? Escribinos y te respondemos.</p><a class="btn btn-blue" href="{wa}" rel="noopener" target="_blank">Consultar por WhatsApp ↗</a></div><div class="faq-list">'
                     + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq) + "</div></div></section>")
     return f'''<!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#567ebd" name="theme-color"/>
@@ -266,7 +282,7 @@ def page(path, depth, title, desc, h1, kicker, intro, cta_text, body, crumbs, fa
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="{r}assets/site.css"/><style>{PAGE_CSS}</style></head><body>
 {NAV.format(r=r, wa=wa, dir=DATOS["direccion"] + ", " + DATOS["localidad"])}
-<main><section class="svc-hero"><div class="wrap"><div class="svc-hero-inner"><div class="crumbs">{crumbs_html}</div><span class="eyebrow">{kicker}</span><h1>{h1}</h1><p>{intro}</p><div class="hero-actions"><a class="btn btn-navy" href="{wa}" rel="noopener" target="_blank">Consultar por WhatsApp ↗</a><a class="btn btn-white" href="{r}#domicilio">Completar formulario</a></div></div></div></section>
+<main>{hero_html}
 {body}
 {faq_html}
 </main>
@@ -292,75 +308,125 @@ AVISO = ('<div class="notice-box"><strong>No es un servicio de emergencias.</str
 COMO = '''<div class="svc-card"><h2>Cómo coordinamos</h2><ol class="svc-steps"><li>Nos escribís por WhatsApp o completás el formulario con tu localidad y lo que necesitás.</li><li>Te contactamos para entender la situación y los horarios.</li><li>Te proponemos la persona y la modalidad indicadas.</li><li>Acordamos el inicio y hacemos seguimiento.</li></ol></div>'''
 
 
+ZONAS_TXT = "Zona Sur, CABA y otras zonas"
+
+
+def tiles(items):
+    return '<ul class="sv-tiles">' + "".join(f'<li><span>{i:02d}</span>{x}</li>' for i, x in enumerate(items, 1)) + '</ul>'
+
+
+def sv_section(eyebrow, h2a, h2b, inner, cls=""):
+    return (f'<section class="section sv-sec {cls}"><div class="wrap"><div class="sv-head"><span class="eyebrow">{eyebrow}</span>'
+            f'<h2>{h2a}<br/><em>{h2b}</em></h2></div>{inner}</div></section>')
+
+
+def flujo(primer_paso):
+    pasos = [primer_paso, ("Te llamamos", "Una charla para conocernos y entender bien tus necesidades."),
+             ("Armamos el presupuesto", "A la medida de lo que hablamos: días, horarios y tipo de cuidado."),
+             ("Te lo enviamos por WhatsApp", "Con el detalle, para que decidas con tranquilidad.")]
+    return '<ol class="care-flow">' + "".join(f'<li><span>{i:02d}</span><strong>{a}</strong><small>{b}</small></li>' for i, (a, b) in enumerate(pasos, 1)) + '</ol>'
+
+
+def cobertura():
+    chips = "".join(f"<span>{z}</span>" for z in DATOS["zonas"])
+    return (f'<section class="sv-cover"><div class="wrap"><div class="sv-cover-inner"><div><span class="eyebrow">Dónde trabajamos</span>'
+            f'<p class="sv-cover-title">Zona Sur, CABA<br/><em>y otras zonas.</em></p><p>La mayoría de nuestros cuidados hoy están en Zona Sur, '
+            f'y también llegamos a la Ciudad de Buenos Aires y otras zonas. Contanos dónde es y te confirmamos disponibilidad.</p></div>'
+            f'<div class="zonas sv-zonas">{chips}<span class="z-plus">+ otras zonas</span></div></div></div></section>')
+
+
+def otros(depth, excluir):
+    r = rel(depth)
+    items = [("domicilio/enfermeria/", "Enfermería", "a domicilio"), ("domicilio/cuidadores/", "Cuidadores", "a domicilio"),
+             ("domicilio/acompanamiento-terapeutico/", "Acompañamiento", "terapéutico"), ("profesionales.html", "Consultorios", "en Hudson")]
+    cards = "".join(f'<a class="sv-other" href="{r}{p}"><strong>{a}</strong><span>{b}</span><b aria-hidden="true">→</b></a>' for p, a, b in items if p != excluir)
+    return f'<section class="section sv-sec"><div class="wrap"><div class="sv-head"><span class="eyebrow">También en KAIROS</span><h2>Otros<br/><em>servicios.</em></h2></div><div class="sv-others">{cards}</div></div></section>'
+
+
+AVISO_LINEA = ('<p class="sv-aviso"><strong>No es un servicio de emergencias.</strong> Ante una urgencia médica, comunicate con el sistema de emergencias '
+               'de tu zona. No envíes diagnósticos ni estudios por WhatsApp.</p>')
+
+
 def build_domicilio():
     pages = {}
+    F_ENF = DATOS["form_enfermeria"] or wa_link("Hola KAIROS Salud, quiero consultar por enfermería a domicilio.")
+    F_CUI = DATOS["form_cuidadores"] or wa_link("Hola KAIROS Salud, quiero consultar por cuidadores a domicilio.")
+    WA_AT = wa_link("Hola KAIROS Salud, quiero consultar por acompañamiento terapéutico.")
+    PASO_FORM = ("Completás el formulario", "Elegís el servicio y nos contás qué necesitás. Son unos 3 minutos.")
+
     # Hub
-    body = f'''<section class="section"><div class="wrap"><div class="svc-grid">
-<div class="svc-card"><h2>Servicios a domicilio</h2><p>Coordinamos profesionales y cuidadores para que la atención llegue a tu casa, con orientación personalizada desde el primer contacto.</p>
-<ul class="list-check"><li><a href="enfermeria/"><strong>Enfermería a domicilio</strong></a></li><li><a href="cuidadores/"><strong>Cuidadoras y cuidadores a domicilio</strong></a></li><li><a href="acompanamiento-terapeutico/"><strong>Acompañamiento terapéutico</strong></a></li></ul></div>
-<div class="svc-card"><h2>Zonas donde trabajamos</h2><p>Berazategui y localidades de Zona Sur. Consultá disponibilidad según tu domicilio.</p>{zonas_html()}</div>
-{COMO}<div class="svc-card"><h2>¿No sabés qué servicio necesitás?</h2><p>Es muy común. Contanos la situación —por ejemplo, un alta hospitalaria, un postoperatorio o un adulto mayor que necesita compañía— y te orientamos.</p>{AVISO}</div>
-</div></div></section>'''
+    r1 = rel(1)
+    hub_cards = (f'<div class="sv-hub"><a class="sv-hub-card hub-a" href="enfermeria/"><span class="cq-tag">Servicio 01</span><span aria-hidden="true" class="svc-word">Enfermería</span><span class="svc-body"><strong>Enfermería a domicilio</strong><small>Prácticas puntuales o turnos de horas, días o noches.</small></span><span class="cq-cta">Ver servicio <b aria-hidden="true">→</b></span></a>'
+                 f'<a class="sv-hub-card hub-b" href="cuidadores/"><span class="cq-tag">Servicio 02</span><span aria-hidden="true" class="svc-word">Cuidados</span><span class="svc-body"><strong>Cuidadores a domicilio</strong><small>Compañía, higiene, alimentación y asistencia diaria.</small></span><span class="cq-cta">Ver servicio <b aria-hidden="true">→</b></span></a>'
+                 f'<a class="sv-hub-card hub-c" href="acompanamiento-terapeutico/"><span class="cq-tag">Servicio 03</span><span aria-hidden="true" class="svc-word">Acompañar</span><span class="svc-body"><strong>Acompañamiento terapéutico</strong><small>Apoyo en la vida cotidiana, junto al profesional tratante.</small></span><span class="cq-cta">Ver servicio <b aria-hidden="true">→</b></span></a></div>')
+    body = (sv_section("Nuestros servicios", "Elegí el cuidado", "que necesitás.", hub_cards)
+            + sv_section("Cómo funciona", "Simple,", "de principio a fin.", flujo(("Nos contás qué necesitás", "Por formulario o WhatsApp, con la localidad y el tipo de cuidado."))) 
+            + cobertura()
+            + sv_section("¿No sabés qué servicio necesitás?", "Te ayudamos", "a elegir.", '<p class="sv-p">Es muy común. Contanos la situación —por ejemplo, un alta hospitalaria, un postoperatorio o un adulto mayor que necesita compañía— y te orientamos.</p>' + AVISO_LINEA, "sv-tight"))
     pages["domicilio/index.html"] = page(
-        "domicilio/", 1, "Salud a domicilio en Berazategui y Zona Sur · KAIROS Salud",
-        "Enfermería, cuidadores y acompañamiento terapéutico a domicilio en Berazategui, Hudson, Quilmes, Florencio Varela y Zona Sur.",
-        "Salud a domicilio en Berazategui y Zona Sur", "Cuidados en casa",
+        "domicilio/", 1, "Salud a domicilio en Zona Sur y CABA · KAIROS Salud",
+        "Enfermería, cuidadores y acompañamiento terapéutico a domicilio en Berazategui, Hudson, Quilmes y Zona Sur, y también en CABA y otras zonas.",
+        "Salud a domicilio.", "Cuidados en casa · " + ZONAS_TXT,
         "Enfermería, cuidadores y acompañamiento terapéutico para vos o tu familia, coordinados desde nuestra sede en Hudson.",
         "Hola KAIROS Salud, quiero consultar por atención a domicilio.", body,
-        [("Inicio", ""), ("A domicilio", "domicilio/")])
+        [("Inicio", ""), ("A domicilio", "domicilio/")],
+        visual={"word": "Cuidar", "img": "equipo.jpg", "img_alt": "Profesional de salud con uniforme de KAIROS",
+                "primary": ("Pedir presupuesto", r1 + "#domicilio"),
+                "facts": [("3", "Servicios: enfermería, cuidadores y acompañamiento terapéutico"), ("24 h", "Turnos de horas, días o noches"), ("Zona Sur", "Y también CABA y otras zonas")]})
 
     # Enfermería
     faq = [("¿Qué diferencia hay entre una enfermera y una cuidadora?", "La enfermera realiza prestaciones propias de enfermería según su formación e indicación médica. La cuidadora acompaña y asiste en actividades de la vida diaria."),
            ("¿Necesito una indicación médica?", "Las prestaciones de enfermería se realizan según la indicación del médico tratante. Te pedimos esa información al coordinar, no por WhatsApp."),
-           ("¿En qué zonas trabajan?", "Berazategui, Hudson y localidades de Zona Sur como Quilmes, Ezpeleta, Florencio Varela y alrededores. Consultá disponibilidad según domicilio."),
+           ("¿En qué zonas trabajan?", "Principalmente en Hudson, Berazategui y Zona Sur (Quilmes, Ezpeleta, Florencio Varela y alrededores), y también en CABA y otras zonas. Consultá disponibilidad según el domicilio."),
            ("¿Atienden urgencias?", "No. Ante una urgencia médica comunicate con el sistema de emergencias de tu zona.")]
-    body = f'''<section class="section"><div class="wrap"><div class="svc-grid">
-<div class="svc-card"><h2>Cuándo puede ayudarte</h2><ul class="list-check"><li>Después de un alta hospitalaria.</li><li>Postoperatorios y curaciones.</li><li>Prestaciones de enfermería indicadas por el médico tratante.</li><li>Seguimiento en casa de personas mayores.</li></ul></div>
-<div class="svc-card"><h2>Zonas de cobertura</h2><p>Enfermería a domicilio en Berazategui y Zona Sur:</p>{zonas_html()}</div>
-{COMO}<div class="svc-card"><h2>Antes de consultar</h2><p>Tené a mano la localidad, el tipo de cuidado que necesitás y desde cuándo. Nosotros te orientamos con el resto.</p>{AVISO}</div>
-</div></div></section>{related(2, "domicilio/enfermeria/")}'''
+    body = (sv_section("Cuándo puede ayudarte", "Enfermería", "en tu casa.", tiles(["Después de un alta hospitalaria", "Postoperatorios y curaciones", "Inyecciones, sondas y otras prácticas indicadas", "Seguimiento en casa de personas mayores", "Turnos de horas, días o noches", "Según la indicación del médico tratante"]))
+            + sv_section("Cómo funciona", "Del formulario", "a tu casa.", flujo(PASO_FORM))
+            + cobertura() + f'<div class="wrap">{AVISO_LINEA}</div>' + otros(2, "domicilio/enfermeria/"))
     pages["domicilio/enfermeria/index.html"] = page(
-        "domicilio/enfermeria/", 2, "Enfermería a domicilio en Berazategui y Zona Sur · KAIROS",
-        "Enfermería a domicilio en Berazategui, Hudson, Quilmes, Florencio Varela y Zona Sur. Altas hospitalarias, postoperatorios y curaciones. Consultá disponibilidad.",
-        "Enfermería a domicilio en Berazategui y Zona Sur", "Cuidados en casa",
+        "domicilio/enfermeria/", 2, "Enfermería a domicilio en Zona Sur y CABA · KAIROS Salud",
+        "Enfermería a domicilio en Berazategui, Hudson, Quilmes y Zona Sur, y también en CABA. Altas hospitalarias, postoperatorios y curaciones. Pedí tu presupuesto.",
+        "Enfermería <em>a domicilio.</em>", "Cuidados en casa · " + ZONAS_TXT,
         "Enfermeras y enfermeros que van a tu casa para acompañar una recuperación o un tratamiento, según la indicación de tu médico.",
         "Hola KAIROS Salud, quiero consultar por enfermería a domicilio.", body,
-        [("Inicio", ""), ("A domicilio", "domicilio/"), ("Enfermería", "domicilio/enfermeria/")], faq, "Enfermería a domicilio")
+        [("Inicio", ""), ("A domicilio", "domicilio/"), ("Enfermería", "domicilio/enfermeria/")], faq, "Enfermería a domicilio",
+        visual={"word": "Enfermería", "img": "equipo.jpg", "img_alt": "Enfermera con uniforme de KAIROS", "svc": "enfermeria",
+                "primary": ("Pedir presupuesto", F_ENF),
+                "facts": [("Prácticas", "Inyecciones, curaciones, sondas y más"), ("Turnos", "Por horas, días o noches"), ("Zona Sur", "Y también CABA y otras zonas")]})
 
     # Cuidadores
     faq = [("¿Qué hace una cuidadora a domicilio?", "Acompaña y asiste a la persona en actividades de la vida diaria: compañía, higiene y confort, alimentación, movilidad y acompañamiento a turnos o salidas."),
            ("¿Puedo contratar unas horas o fines de semana?", "Sí. Coordinamos según la necesidad: algunas horas, fines de semana o acompañamiento diario."),
            ("¿Una cuidadora puede hacer prestaciones de enfermería?", "No. Para prestaciones de enfermería coordinamos una enfermera o enfermero."),
-           ("¿En qué zonas trabajan?", "Berazategui, Hudson y localidades de Zona Sur. Consultá disponibilidad según domicilio.")]
-    body = f'''<section class="section"><div class="wrap"><div class="svc-grid">
-<div class="svc-card"><h2>En qué acompañan</h2><ul class="list-check"><li>Compañía para adultos mayores.</li><li>Higiene, confort y alimentación.</li><li>Movilidad dentro y fuera de casa.</li><li>Acompañamiento a turnos médicos.</li></ul></div>
-<div class="svc-card"><h2>Modalidades</h2><ul class="list-check"><li>Unas horas por día.</li><li>Fines de semana.</li><li>Acompañamiento diario.</li></ul><p>Zonas de cobertura:</p>{zonas_html()}</div>
-{COMO}<div class="svc-card"><h2>Para vos y tu familia</h2><p>Sabemos que dejar a un ser querido en manos de otra persona no es fácil. Por eso escuchamos la situación antes de proponer a alguien.</p>{AVISO}</div>
-</div></div></section>{related(2, "domicilio/cuidadores/")}'''
+           ("¿En qué zonas trabajan?", "Principalmente en Hudson, Berazategui y Zona Sur, y también en CABA y otras zonas. Consultá disponibilidad según el domicilio.")]
+    body = (sv_section("En qué acompañan", "Cuidado diario,", "con calidez.", tiles(["Compañía para adultos mayores", "Higiene y confort", "Alimentación", "Movilidad dentro y fuera de casa", "Acompañamiento a turnos médicos", "Unas horas, fines de semana o todos los días"]))
+            + sv_section("Para vos y tu familia", "Escuchamos antes", "de proponer.", '<p class="sv-p">Sabemos que dejar a un ser querido en manos de otra persona no es fácil. Por eso primero conversamos con la familia para entender la situación y recién después proponemos a la persona indicada.</p>' + flujo(PASO_FORM))
+            + cobertura() + f'<div class="wrap">{AVISO_LINEA}</div>' + otros(2, "domicilio/cuidadores/"))
     pages["domicilio/cuidadores/index.html"] = page(
-        "domicilio/cuidadores/", 2, "Cuidadores a domicilio en Berazategui y Zona Sur · KAIROS",
-        "Cuidadoras y cuidadores a domicilio para adultos mayores en Berazategui, Hudson y Zona Sur. Por horas, fines de semana o acompañamiento diario.",
-        "Cuidadores a domicilio en Berazategui y Zona Sur", "Cuidados en casa",
+        "domicilio/cuidadores/", 2, "Cuidadores a domicilio en Zona Sur y CABA · KAIROS Salud",
+        "Cuidadoras y cuidadores a domicilio para adultos mayores en Berazategui, Hudson y Zona Sur, y también en CABA. Por horas, fines de semana o todos los días.",
+        "Cuidadores <em>a domicilio.</em>", "Cuidados en casa · " + ZONAS_TXT,
         "Cuidadoras y cuidadores que acompañan a tu familiar en su casa, con la frecuencia que necesites.",
         "Hola KAIROS Salud, quiero consultar por cuidadores a domicilio.", body,
-        [("Inicio", ""), ("A domicilio", "domicilio/"), ("Cuidadores", "domicilio/cuidadores/")], faq, "Cuidadores a domicilio")
+        [("Inicio", ""), ("A domicilio", "domicilio/"), ("Cuidadores", "domicilio/cuidadores/")], faq, "Cuidadores a domicilio",
+        visual={"word": "Cuidados", "svc": "cuidadores", "primary": ("Pedir presupuesto", F_CUI),
+                "facts": [("Compañía", "Higiene, alimentación y movilidad"), ("Flexible", "Por horas, fines de semana o todos los días"), ("Zona Sur", "Y también CABA y otras zonas")]})
 
     # Acompañamiento terapéutico
     faq = [("¿Qué es el acompañamiento terapéutico?", "Es un dispositivo de apoyo en la vida cotidiana de una persona que está en tratamiento. El acompañante trabaja dentro de la estrategia definida por el profesional tratante."),
            ("¿Necesito una indicación profesional?", "Sí. El acompañamiento terapéutico se coordina con el psicólogo, psiquiatra u otro profesional a cargo del tratamiento."),
-           ("¿Dónde se realiza?", "En el domicilio y en los espacios cotidianos de la persona en Berazategui y Zona Sur, según lo que indique el tratamiento.")]
-    body = f'''<section class="section"><div class="wrap"><div class="svc-grid">
-<div class="svc-card"><h2>Cómo trabaja un acompañante terapéutico</h2><ul class="list-check"><li>Acompaña en la rutina diaria y en los espacios cotidianos.</li><li>Trabaja articulado con el profesional tratante.</li><li>Favorece la autonomía y la integración social.</li></ul></div>
-<div class="svc-card"><h2>Zonas de cobertura</h2><p>Acompañantes terapéuticos en Berazategui y Zona Sur:</p>{zonas_html()}</div>
-{COMO}<div class="svc-card"><h2>Confidencialidad</h2><p>Por WhatsApp solo te pedimos datos de contacto y el tipo de servicio. La información del tratamiento se conversa luego, de forma reservada.</p>{AVISO}</div>
-</div></div></section>{related(2, "domicilio/acompanamiento-terapeutico/")}'''
+           ("¿Dónde se realiza?", "En el domicilio y en los espacios cotidianos de la persona, en Zona Sur, CABA y otras zonas, según lo que indique el tratamiento.")]
+    body = (sv_section("Cómo trabaja", "Acompañar la", "vida cotidiana.", tiles(["Acompaña en la rutina diaria", "En la casa y en los espacios cotidianos", "Articulado con el profesional tratante", "Favorece la autonomía", "Apoyo a la familia", "Con total confidencialidad"]))
+            + sv_section("Cómo funciona", "Coordinamos", "con cuidado.", flujo(("Nos escribís por WhatsApp", "Solo tus datos de contacto y el tipo de acompañamiento.")) + '<p class="sv-p sv-small">La información del tratamiento se conversa después, de forma reservada.</p>')
+            + cobertura() + f'<div class="wrap">{AVISO_LINEA}</div>' + otros(2, "domicilio/acompanamiento-terapeutico/"))
     pages["domicilio/acompanamiento-terapeutico/index.html"] = page(
-        "domicilio/acompanamiento-terapeutico/", 2, "Acompañamiento terapéutico en Berazategui y Zona Sur · KAIROS",
-        "Acompañantes terapéuticos a domicilio en Berazategui, Hudson y Zona Sur, articulados con el profesional tratante. Consultá por WhatsApp.",
-        "Acompañamiento terapéutico en Berazategui y Zona Sur", "Salud mental · A domicilio",
+        "domicilio/acompanamiento-terapeutico/", 2, "Acompañamiento terapéutico en Zona Sur y CABA · KAIROS Salud",
+        "Acompañantes terapéuticos a domicilio en Berazategui, Hudson y Zona Sur, y también en CABA, articulados con el profesional tratante.",
+        "Acompañamiento <em>terapéutico.</em>", "Salud mental · " + ZONAS_TXT,
         "Acompañantes terapéuticos que trabajan junto al profesional tratante, en la casa y la vida cotidiana de la persona.",
         "Hola KAIROS Salud, quiero consultar por acompañamiento terapéutico.", body,
-        [("Inicio", ""), ("A domicilio", "domicilio/"), ("Acompañamiento terapéutico", "domicilio/acompanamiento-terapeutico/")], faq, "Acompañamiento terapéutico")
+        [("Inicio", ""), ("A domicilio", "domicilio/"), ("Acompañamiento terapéutico", "domicilio/acompanamiento-terapeutico/")], faq, "Acompañamiento terapéutico",
+        visual={"word": "Acompañar",
+                "facts": [("Junto al", "Profesional tratante"), ("Cotidiano", "En la casa y los espacios de la persona"), ("Zona Sur", "Y también CABA y otras zonas")]})
 
     # Privacidad
     texto_formularios = ("Los formularios de consulta arman un mensaje que vos revisás y enviás desde tu WhatsApp. "
