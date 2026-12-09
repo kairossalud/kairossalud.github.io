@@ -105,7 +105,10 @@ def org_schema():
         "telephone": "+" + WA,
         "address": {"@type": "PostalAddress", "streetAddress": DATOS["direccion"],
                     "addressLocality": DATOS["localidad"], "addressRegion": DATOS["provincia"],
-                    "addressCountry": "AR"},
+                    "postalCode": "1885", "addressCountry": "AR"},
+        "openingHoursSpecification": [
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "20:00"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00"}],
         "areaServed": [{"@type": "City", "name": z} for z in DATOS["zonas"]],
         "contactPoint": {"@type": "ContactPoint", "telephone": "+" + WA,
                          "contactType": "customer service", "availableLanguage": "es"},
@@ -320,6 +323,7 @@ COMO = '''<div class="svc-card"><h2>Cómo coordinamos</h2><ol class="svc-steps">
 
 
 ZONAS_TXT = "Zona Sur, CABA y otras zonas"
+ZONAS_LISTA = ", ".join(z for z in DATOS["zonas"] if z != "CABA") + " y CABA"
 
 
 def tiles(items):
@@ -344,7 +348,7 @@ def cuerpo_corto(depth, excluir, primer_paso, nota=""):
              ("domicilio/acompanamiento-terapeutico/", "Acompañamiento terapéutico"), ("profesionales.html", "Consultorios en Hudson")]
     links = "".join(f'<a href="{r}{p}">{n}</a>' for p, n in items if p != excluir)
     return (f'<section class="sv2-band"><div class="wrap"><div class="sv2-row"><span class="eyebrow">Cómo sigue</span>{flujo(primer_paso)}{nota}</div>'
-            f'<div class="sv2-meta"><p><span class="eyebrow">Dónde</span><strong>Zona Sur, CABA y otras zonas.</strong> Consultá disponibilidad según el domicilio.</p>'
+            f'<div class="sv2-meta"><p><span class="eyebrow">Dónde</span><strong>Zona Sur, CABA y otras zonas.</strong> Trabajamos en {ZONAS_LISTA}. Consultá disponibilidad según el domicilio.</p>'
             f'<p><span class="eyebrow">Otros servicios</span>{links}</p></div></div></section>')
 
 
@@ -364,7 +368,7 @@ def build_domicilio():
     pages["domicilio/index.html"] = page(
         "domicilio/", 1, "Salud a domicilio en Zona Sur y CABA · KAIROS Salud",
         "Enfermería, cuidadores y acompañamiento terapéutico a domicilio en Berazategui, Hudson, Quilmes y Zona Sur, y también en CABA y otras zonas.",
-        "Salud a domicilio.", "Cuidados en casa · " + ZONAS_TXT,
+        "Salud a domicilio <em>en Zona Sur y CABA.</em>", "Cuidados en casa · " + ZONAS_TXT,
         "Enfermería, cuidadores y acompañamiento terapéutico para vos o tu familia, coordinados desde nuestra sede en Hudson.",
         "Hola KAIROS Salud, quiero consultar por atención a domicilio.", body,
         [("Inicio", ""), ("A domicilio", "domicilio/")],
@@ -374,12 +378,16 @@ def build_domicilio():
     faq = [("¿Qué diferencia hay entre una enfermera y una cuidadora?", "La enfermera realiza prestaciones propias de enfermería según su formación e indicación médica. La cuidadora acompaña y asiste en actividades de la vida diaria."),
            ("¿Necesito una indicación médica?", "Las prestaciones de enfermería se realizan según la indicación del médico tratante. Te pedimos esa información al coordinar, no por WhatsApp."),
            ("¿En qué zonas trabajan?", "Principalmente en Hudson, Berazategui y Zona Sur (Quilmes, Ezpeleta, Florencio Varela y alrededores), y también en CABA y otras zonas. Consultá disponibilidad según el domicilio."),
+           ("¿Hacen prácticas puntuales o solo turnos?", "Las dos cosas. Una práctica puntual, como colocar una sonda o aplicar una vacuna, o turnos de horas, días o noches (por ejemplo, de 12 horas) para curaciones, medicación inyectable, higiene y controles."),
+           ("¿Hacen vacunación a domicilio?", "Sí. Una enfermera va a tu casa a aplicar la vacuna, según la indicación médica."),
+           ("¿Cuánto cuesta la enfermería a domicilio?", "Depende de la práctica, la cantidad de horas, los días y la zona. Te pasamos el valor por hora y armamos un presupuesto a medida, sin compromiso."),
+           ("¿Qué pasa si la enfermera no puede ir un día?", "Hacemos el seguimiento del servicio y cubrimos faltas o imprevistos con otro profesional, para que el cuidado no se interrumpa."),
            ("¿Atienden urgencias?", "No. Ante una urgencia médica comunicate con el sistema de emergencias de tu zona.")]
     body = cuerpo_corto(2, "domicilio/enfermeria/", PASO_FORM)
     pages["domicilio/enfermeria/index.html"] = page(
         "domicilio/enfermeria/", 2, "Enfermería a domicilio en Zona Sur y CABA · KAIROS Salud",
         "Enfermería a domicilio en Berazategui, Hudson, Quilmes y Zona Sur, y también en CABA. Altas hospitalarias, postoperatorios y curaciones. Pedí tu presupuesto.",
-        "Enfermería <em>a domicilio.</em>", "Cuidados en casa · " + ZONAS_TXT,
+        "Enfermería a domicilio <em>en Zona Sur y CABA.</em>", "Cuidados en casa · " + ZONAS_TXT,
         "Enfermeras y enfermeros que van a tu casa para acompañar una recuperación o un tratamiento, según la indicación de tu médico.",
         "Hola KAIROS Salud, quiero consultar por enfermería a domicilio.", body,
         [("Inicio", ""), ("A domicilio", "domicilio/"), ("Enfermería", "domicilio/enfermeria/")], faq, "Enfermería a domicilio",
@@ -389,6 +397,7 @@ def build_domicilio():
                     ("Postoperatorios", "Cuidados y controles en los días posteriores a una cirugía."),
                     ("Curaciones", "Curación de heridas según la indicación de tu médico."),
                     ("Inyecciones", "Aplicación de la medicación inyectable indicada."),
+                    ("Vacunación", "Aplicación de vacunas en tu casa, según la indicación médica."),
                     ("Sondas", "Cuidado y manejo de sondas, según indicación médica."),
                     ("Seguimiento", "Controles en casa de personas mayores."),
                     ("Turnos", "Por horas, días o noches, según lo que necesites.")]})
@@ -396,13 +405,16 @@ def build_domicilio():
     # Cuidadores
     faq = [("¿Qué hace una cuidadora a domicilio?", "Acompaña y asiste a la persona en actividades de la vida diaria: compañía, higiene y confort, alimentación, movilidad y acompañamiento a turnos o salidas."),
            ("¿Puedo contratar unas horas o fines de semana?", "Sí. Coordinamos según la necesidad: algunas horas, fines de semana o acompañamiento diario."),
+           ("¿Pueden quedarse de noche o hacer turnos de 12 horas?", "Sí. Coordinamos turnos de día, de noche o de 12 horas, todos los días de la semana, incluidos sábados, domingos y feriados."),
+           ("¿Cuánto cuesta una cuidadora a domicilio?", "Depende de la cantidad de horas, los días (de lunes a viernes o sábados, domingos y feriados) y la zona. Te pasamos el valor por hora y armamos un presupuesto a medida, sin compromiso."),
+           ("¿Qué pasa si la cuidadora falta?", "Hacemos el seguimiento del servicio y cubrimos faltas o imprevistos con otra cuidadora, para que tu familiar no se quede sin acompañamiento."),
            ("¿Una cuidadora puede hacer prestaciones de enfermería?", "No. Para prestaciones de enfermería coordinamos una enfermera o enfermero."),
            ("¿En qué zonas trabajan?", "Principalmente en Hudson, Berazategui y Zona Sur, y también en CABA y otras zonas. Consultá disponibilidad según el domicilio.")]
     body = cuerpo_corto(2, "domicilio/cuidadores/", PASO_FORM)
     pages["domicilio/cuidadores/index.html"] = page(
         "domicilio/cuidadores/", 2, "Cuidadores a domicilio en Zona Sur y CABA · KAIROS Salud",
         "Cuidadoras y cuidadores a domicilio para adultos mayores en Berazategui, Hudson y Zona Sur, y también en CABA. Por horas, fines de semana o todos los días.",
-        "Cuidadores <em>a domicilio.</em>", "Cuidados en casa · " + ZONAS_TXT,
+        "Cuidadores a domicilio <em>en Zona Sur y CABA.</em>", "Cuidados en casa · " + ZONAS_TXT,
         "Cuidadoras y cuidadores que acompañan a tu familiar en su casa, con la frecuencia que necesites.",
         "Hola KAIROS Salud, quiero consultar por cuidadores a domicilio.", body,
         [("Inicio", ""), ("A domicilio", "domicilio/"), ("Cuidadores", "domicilio/cuidadores/")], faq, "Cuidadores a domicilio",
@@ -418,12 +430,14 @@ def build_domicilio():
     # Acompañamiento terapéutico
     faq = [("¿Qué es el acompañamiento terapéutico?", "Es un dispositivo de apoyo en la vida cotidiana de una persona que está en tratamiento. El acompañante trabaja dentro de la estrategia definida por el profesional tratante."),
            ("¿Necesito una indicación profesional?", "Sí. El acompañamiento terapéutico se coordina con el psicólogo, psiquiatra u otro profesional a cargo del tratamiento."),
-           ("¿Dónde se realiza?", "En el domicilio y en los espacios cotidianos de la persona, en Zona Sur, CABA y otras zonas, según lo que indique el tratamiento.")]
+           ("¿Dónde se realiza?", "En el domicilio y en los espacios cotidianos de la persona, en Zona Sur, CABA y otras zonas, según lo que indique el tratamiento."),
+           ("¿Cuánto cuesta el acompañamiento terapéutico?", "Depende de la cantidad de horas, los días y la zona. Te pasamos el valor por hora y armamos un presupuesto a medida, sin compromiso."),
+           ("¿Qué pasa si el acompañante no puede ir un día?", "Hacemos el seguimiento del servicio y, ante una falta o un imprevisto, coordinamos el reemplazo con el profesional tratante.")]
     body = cuerpo_corto(2, "domicilio/acompanamiento-terapeutico/", ("Nos escribís por WhatsApp", "Solo tus datos de contacto y el tipo de acompañamiento."), '<p class="sv-small">La información del tratamiento se conversa después, de forma reservada.</p>')
     pages["domicilio/acompanamiento-terapeutico/index.html"] = page(
         "domicilio/acompanamiento-terapeutico/", 2, "Acompañamiento terapéutico en Zona Sur y CABA · KAIROS Salud",
         "Acompañantes terapéuticos a domicilio en Berazategui, Hudson y Zona Sur, y también en CABA, articulados con el profesional tratante.",
-        "Acompañamiento <em>terapéutico.</em>", "Salud mental · " + ZONAS_TXT,
+        "Acompañamiento terapéutico <em>en Zona Sur y CABA.</em>", "Salud mental · " + ZONAS_TXT,
         "Acompañantes terapéuticos que trabajan junto al profesional tratante, en la casa y la vida cotidiana de la persona.",
         "Hola KAIROS Salud, quiero consultar por acompañamiento terapéutico.", body,
         [("Inicio", ""), ("A domicilio", "domicilio/"), ("Acompañamiento terapéutico", "domicilio/acompanamiento-terapeutico/")], faq, "Acompañamiento terapéutico",
